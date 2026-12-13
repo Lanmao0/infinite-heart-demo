@@ -1,0 +1,2668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在《无限心动》与五位男主相遇，走过五段人生，收藏跨越时空的回忆。">
+<meta name="theme-color" content="#181220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>无限心动 · 心动专属季</title>
+<style>:root {
+  color-scheme: dark;
+  --ink: #100e19;
+  --surface: #1b1523;
+  --gold: #e5c79a;
+  --gold-dim: #a78a65;
+  --line: #69536a;
+  --text: #faf1e7;
+  --muted: #cfc1ce;
+  --serif: "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", Georgia, serif;
+  --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% -20%, #262031, var(--ink) 62%);
+  color: var(--text);
+  font-family: var(--sans);
+}
+button, select { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 2px solid #ffe4b4;
+  outline-offset: 4px;
+}
+button[disabled] { opacity: .45; cursor: default; }
+button, h1, h2, h3, p { margin: 0; }
+img { display: block; max-width: 100%; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.hero .actions { margin-top: clamp(18px, 2.2vw, 32px); gap: clamp(10px, 1.6vw, 26px); }
+.btn {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 108px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 9px 20px 8px;
+  border: 1px solid #b6956e;
+  border-radius: 4px;
+  background: #241a2bcf;
+  color: #f0d1a4;
+  font: 600 18px/1.2 var(--serif);
+  letter-spacing: .085em;
+  transition: background .18s, box-shadow .18s;
+}
+.btn:hover { background: #39283e; box-shadow: 0 0 20px #d28c6352; }
+.btn.primary { background: linear-gradient(115deg, #c18e62, #efd4a6 52%, #d7ab79); color: #241522; border-color: #f1d6a5; box-shadow: inset 0 0 0 3px #4d2d343d; }
+.btn.primary:hover { background: #f6d9ad; box-shadow: 0 0 22px #edb5757a; }
+.hero .btn { min-width: clamp(123px, 12vw, 190px); min-height: 48px; font-size: clamp(17px, 1.65vw, 24px); }
+.hero .primary { min-width: clamp(140px, 17vw, 262px); }
+.subpage { max-width: 1100px; margin: 14px auto 0; }
+.subpage-title { margin: 0 0 22px; }
+.subpage-title h1, .scene h1 { font: 600 clamp(31px, 4.3vw, 61px)/1.16 var(--serif); letter-spacing: .045em; margin: 8px 0; }
+.subpage-title p, .subtle { color: var(--muted); line-height: 1.65; }
+.text-button { background: transparent; border: 0; padding: 6px 0; color: var(--gold); text-align: left; }
+.text-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.scene {
+  --scene-accent: var(--gold);
+  display: grid;
+  grid-template-columns: .86fr 1fr;
+  min-height: min(740px, calc(100svh - 101px));
+  max-width: 1300px;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  border: 1px solid #a78671;
+  border-radius: 6px;
+  background: radial-gradient(ellipse at 0% 55%, #382941, #171322 63%);
+}
+.scene-art { position: relative; overflow: hidden; min-height: 500px; }
+.scene-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.scene-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #161221fa, transparent 27%), linear-gradient(270deg, #21182895, transparent 30%); }
+.scene-credit { position: absolute; z-index: 1; left: clamp(16px, 3vw, 42px); bottom: clamp(20px, 3vw, 38px); text-shadow: 0 2px 8px #120f18; }
+.scene-credit strong { display: block; font: 600 clamp(25px, 3vw, 42px)/1.1 var(--serif); letter-spacing: .12em; margin-bottom: 7px; }
+.scene-credit span { color: #e6d4df; font-size: 14px; letter-spacing: .08em; }
+.scene-panel { display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 4.4vw, 66px); min-width: 0; }
+.scene-panel .eyebrow { color: var(--scene-accent); }
+.scene-topline { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 30px; }
+.progress-dots { display: flex; gap: 6px; }
+.progress-dots i { width: 13px; height: 2px; background: #7c647d68; }
+.progress-dots .filled { background: var(--scene-accent); }
+.scene h1 { font-size: clamp(32px, 4vw, 57px); }
+.scene-objective { margin-top: 8px; color: var(--muted); line-height: 1.55; font-size: 14px; }
+.scene-divider { height: 1px; background: linear-gradient(90deg, var(--scene-accent), #836b8b24); margin: 23px 0; }
+.speaker { color: var(--gold); font: 700 19px/1.4 var(--serif); letter-spacing: .12em; margin-bottom: 8px; }
+.line { font: 500 clamp(18px, 1.6vw, 23px)/1.75 var(--serif); margin-bottom: 20px; color: #f9eee8; }
+.choice-list { display: flex; flex-direction: column; gap: 9px; }
+.choice { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid #846c80; border-radius: 4px; background: #282035; text-align: left; line-height: 1.45; color: #f9eadc; font-size: 15px; }
+.choice:hover { background: #3b2e47; border-color: #e6bc89; }
+.choice .diamond { color: var(--scene-accent); }
+.align-right { justify-content: flex-end; }
+.result-grade { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: #f7d49e; }
+.result-grade strong { color: var(--gold); font: 600 clamp(45px, 6vw, 86px)/1 Georgia, serif; letter-spacing: -.04em; text-shadow: 0 0 25px #dfa86a6b; }
+.result-grade span { color: #ead4be; }
+.checks { margin: 0 0 18px; padding: 0; list-style: none; }
+.checks li { display: flex; align-items: baseline; gap: 8px; margin-bottom: 7px; color: #d0bfd0; font-size: 14px; }
+.checks b { color: #f5e5d8; font-weight: 600; }
+.checks .checked { color: #f1c885; }
+.scene .actions .btn { min-width: 95px; font-size: 15px; }
+.block {
+  border: 1px solid #796175;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #282034, #181320);
+  padding: clamp(18px, 2.8vw, 34px);
+}
+.block h2 { color: #f2d7b4; font: 600 26px/1.25 var(--serif); margin-bottom: 10px; letter-spacing: .05em; }
+.archive-status { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.anchor-track { display: flex; gap: 11px; align-items: center; color: #83718b; font-size: 19px; }
+.anchor-track .lit { color: #f5cf97; text-shadow: 0 0 12px #ffc481a0; }
+.archive-lines { list-style: none; margin: 17px 0 0; padding: 0; }
+.archive-lines li { display: grid; grid-template-columns: minmax(72px, .3fr) 1fr; gap: 13px; border-top: 1px solid #544255; padding: 12px 0; color: #ede2e4; line-height: 1.65; }
+.archive-lines strong { font-weight: 600; color: #eac9a3; }
+.archive-lines .unseen { color: #c5b4c9; }
+.block + .block { margin-top: 15px; }
+.album-layout { display: grid; grid-template-columns: minmax(250px, .8fr) 1.2fr; gap: 23px; }
+.photo-canvas { width: 100%; max-width: 430px; margin: auto; border-radius: 7px; display: block; box-shadow: 0 8px 36px #0009; aspect-ratio: .75; }
+.album-controls { align-self: start; }
+.album-controls label { display: block; color: #f3dbc1; font-weight: 600; margin: 0 0 5px; }
+select { display: block; width: 100%; min-height: 44px; margin: 0 0 19px; padding: 9px 12px; border-radius: 4px; background: #1a1525; border: 1px solid #806982; color: #f3e8df; }
+.album-controls .actions { margin-top: 22px; }
+dialog {
+  color: var(--text);
+  width: min(500px, calc(100% - 34px));
+  padding: 0;
+  max-height: calc(100dvh - 36px);
+  border: 1px solid #ccaa80;
+  border-radius: 9px;
+  box-shadow: 0 25px 120px #000b;
+  background: radial-gradient(ellipse at 50% 0%, #322137, #171322 70%);
+}
+dialog::backdrop { background: #09060ecc; backdrop-filter: blur(4px); }
+.modal-body { position: relative; padding: clamp(20px, 4vw, 34px); }
+.modal-body h2 { font: 600 34px/1.2 var(--serif); margin: 8px 0 10px; }
+.modal-body p { margin-top: 10px; color: #eadde6; line-height: 1.68; }
+.modal-body .actions { margin-top: 20px; }
+.close { position: absolute; right: 9px; top: 8px; padding: 2px 9px; border: 0; background: transparent; font-size: 25px; color: #efd4b3; }
+.close:hover { color: white; }
+.locked-summary { display: grid; grid-template-columns: 100px 1fr; gap: 14px; margin-top: 16px; }
+.locked-summary img { width: 100%; height: 140px; border-radius: 4px; border: 1px solid var(--gold-dim); object-fit: cover; }
+.guide-options { margin-top: 17px; display: grid; gap: 7px; }
+.guide-options button { font-size: 14px; }
+.guide-reply { padding: 12px 0 1px; border-top: 1px solid #6b536f; min-height: 68px; }
+.visually-hidden { width: 1px; height: 1px; padding: 0; margin: -1px; position: absolute; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.entering { animation: enter .24s ease both; }
+@keyframes enter { from { opacity: .4; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.scene-art img.sheet { width: 200%; max-width: none; left: 0; right: auto; }
+.scene-art img.sheet.palace { left: -100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+:root {
+  --mobile-ink: #130f1b;
+  --mobile-sheet: #231929;
+  --peach: #ebba9e;
+  --pink: #dba8b4;
+  --cream: #f9e8da;
+  --dock-height: 70px;
+  --page: min(100vw, 490px);
+}
+body {
+  min-width: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 30% 24%, #482d4538, transparent 45%),
+    radial-gradient(ellipse at 75% 80%, #2b29454c, transparent 51%), #100d15;
+  font-family: var(--sans);
+}
+#phone {
+  max-width: 490px;
+  width: 100%;
+  min-height: 100svh;
+  margin: 0 auto;
+  isolation: isolate;
+  background: #181220;
+  box-shadow: 0 0 95px #08070bb0;
+}
+#app {
+  width: 100%;
+  min-height: calc(100svh - var(--dock-height));
+  margin: 0;
+  padding: 0 0 calc(var(--dock-height) + env(safe-area-inset-bottom));
+}
+.dock {
+  position: fixed;
+  z-index: 10;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--page);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  min-height: var(--dock-height);
+  padding: 0 12px env(safe-area-inset-bottom);
+  border-top: 1px solid #d0a68661;
+  background: #19121f;
+}
+.dock::before {
+  content: '✦';
+  position: absolute;
+  top: -9px;
+  left: calc(50% - 8px);
+  color: #efc0a0;
+  font: 16px Georgia, serif;
+  pointer-events: none;
+}
+.dock button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: #d9c0c9;
+  font-size: 13px;
+  letter-spacing: .13em;
+  min-height: 65px;
+}
+.dock button[aria-current] { color: #fbc8a8; background: radial-gradient(ellipse at 50% 56%, #d5936b29, transparent 65%); }
+.nav-icon { width: 27px; height: 27px; display: grid; place-items: center; }
+.nav-icon svg, .crane-balance svg, .draw-actions svg { width: 100%; height: 100%; }
+.topbar {
+  padding: max(19px, calc(env(safe-area-inset-top) + 12px)) 20px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  gap: 8px;
+  flex: none;
+}
+.topbar h1 {
+  font: 600 clamp(25px, 7.4vw, 39px)/1.14 var(--serif);
+  color: var(--cream);
+  letter-spacing: .07em;
+}
+.topbar h1.wordmark { font-size: 24px; }
+.wordmark span { color: var(--peach); font: 19px Georgia, serif; vertical-align: 2px; }
+.crane-balance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px 10px;
+  background: #1c1423ab;
+  color: #f2d5be;
+  border: 1px solid #e7b79369;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.crane-balance svg { width: 19px; height: 19px; flex: none; }
+.crane-balance b { font-weight: 650; }
+.portrait { display: block; overflow: hidden; position: relative; background: #332438; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 37%; }
+.portrait img.sheet { width: 200%; max-width: none; left: 0; right: auto; }
+.portrait img.sheet.palace { left: -100%; }
+.encounter {
+  min-height: max(550px, calc(100svh - var(--dock-height) - env(safe-area-inset-bottom)));
+  min-height: max(550px, calc(100dvh - var(--dock-height) - env(safe-area-inset-bottom)));
+  display: grid;
+  grid-template-rows: auto minmax(195px, 1fr) auto;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.encounter-art, .encounter-art::after, .encounter-full { position: absolute; inset: 0; width: 100%; height: 100%; }
+.encounter-art { z-index: -1; }
+.encounter-art > img { object-fit: cover; object-position: center 25%; }
+.encounter-art .portrait img { object-position: 50% 32%; filter: saturate(.82); }
+.encounter-art::after {
+  content: '';
+  background: linear-gradient(180deg, #1c1224bc, transparent 18%, transparent 45%, #1a1322b5 68%, #181220 98%);
+}
+.character-tap { width: 100%; border: 0; background: transparent; min-height: 195px; }
+.character-tap:focus-visible { outline-offset: -5px; }
+.encounter-content { padding: 7px clamp(14px, 4.5vw, 23px) 12px; align-self: end; }
+.identity-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: #ffe1cb; font-weight: 500; }
+.identity-strip span { border: 1px solid #f5c4a34f; background: #41282794; padding: 4px 8px; border-radius: 30px; white-space: nowrap; }
+.identity-strip span:last-child { border-color: #f5c4a336; background: #221724a9; color: #f7d1a8; }
+.nameplate { display: flex; align-items: center; gap: 12px; margin-top: 6px; font: 600 clamp(36px, 9.9vw, 52px)/1.13 var(--serif); color: var(--cream); letter-spacing: .08em; }
+.nameplate span { font: 21px Georgia, serif; color: var(--peach); }
+.encounter-line { margin: 7px 0 10px; min-height: 44px; color: #faeae1; font: 500 clamp(16px, 4.28vw, 20px)/1.36 var(--serif); text-shadow: 0 2px 15px #0d070c; }
+.encounter-actions, .draw-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.soft {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 11px;
+  color: #f5dacb;
+  background: #261a2cc4;
+  border: 1px solid #d2a89181;
+  border-radius: 999px;
+  letter-spacing: .045em;
+  font: 600 16px/1.3 var(--serif);
+}
+.soft.primary {
+  border-color: #ffdab0;
+  background: linear-gradient(150deg, #f0c8a7, #dba58b 76%, #d49e84);
+  color: #281620;
+  box-shadow: 0 3px 17px #db987237;
+}
+.cast-switch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.cast-button {
+  color: #ead2d6;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  padding: 0 0 2px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.avatar {
+  width: min(11.9vw, 51px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #d8a3849c;
+}
+.avatar img { object-position: 50% 36%; }
+.cast-button[aria-pressed="true"] .avatar { border: 2px solid #ffd29f; box-shadow: 0 0 15px #e49a6979; }
+.cast-button[aria-pressed="true"] { color: #ffd7b6; }
+.pool, .memory, .life { min-height: calc(100svh - var(--dock-height)); }
+.pool { background: radial-gradient(ellipse at 50% 34%, #512b40a0 0%, transparent 55%), #1a1220; padding-bottom: 11px; }
+.segments { display: flex; gap: 8px; padding: 1px 19px; }
+.segments button {
+  flex: 1;
+  min-height: 42px;
+  border: 1px solid #d5a68b74;
+  border-radius: 99px;
+  background: #271a2c;
+  color: #ead8e0;
+  font: 600 clamp(14px, 4.2vw, 18px)/1 var(--serif);
+  letter-spacing: .055em;
+  white-space: nowrap;
+}
+.segments button[aria-pressed="true"] {
+  border-color: #edbba791;
+  background: linear-gradient(145deg, #7c475d, #a97273);
+  color: #fff5ed;
+}
+.pool-display { position: relative; isolation: isolate; display: grid; place-items: center; margin: 17px 0 0; height: clamp(235px, 46dvh, 455px); }
+.feature-card, .pool-side {
+  position: absolute;
+  top: 0;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  background: #342235;
+  border: 1px solid var(--pool-accent);
+  color: var(--cream);
+}
+.feature-card {
+  width: clamp(154px, min(57vw, 51vh), 270px);
+  height: 100%;
+  z-index: 2;
+  border-radius: 13px;
+  outline: 1px solid #e9b39484;
+  outline-offset: -5px;
+  box-shadow: 0 0 27px #bd6f594d;
+}
+.feature-card::after { content: '✦'; position: absolute; right: 50%; transform: translateX(50%); bottom: 4px; color: #ffd194; font-size: 16px; }
+.feature-card .portrait, .pool-side .portrait { position: absolute; inset: 0; }
+.feature-card .portrait::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #1e14282b, transparent 31%, transparent 61%, #200e20ef 100%); }
+.pool-side { top: 10%; height: 79%; width: 39%; z-index: 1; border-radius: 9px; opacity: .77; }
+.pool-side.left { left: 5%; transform: rotate(-9deg); }
+.pool-side.right { right: 5%; transform: rotate(9deg); }
+.pool-side img { filter: brightness(.65) saturate(.8); }
+.pool-side:focus-visible, .feature-card:focus-visible { outline: 2px solid #fff1b8; outline-offset: 2px; }
+.feature-tag { position: absolute; right: 11px; top: 12px; padding: 3px 9px; color: #27141d; background: var(--pool-accent); font-size: 12px; border-radius: 20px; font-weight: 650; }
+.feature-title { position: absolute; inset: auto 5px 24px; display: grid; gap: 4px; text-shadow: 0 2px 11px #130b17; }
+.feature-title strong { font: 650 clamp(25px, 6.8vw, 36px)/1.18 var(--serif); letter-spacing: .08em; }
+.feature-title span { color: #f0c8bc; font-size: 12px; letter-spacing: .18em; }
+.pool-dots { display: flex; justify-content: center; }
+.pool-dots button { width: 33px; min-height: 37px; padding: 0; border: 0; background: transparent; display: grid; place-items: center; }
+.pool-dots button span { width: 6px; height: 6px; border-radius: 6px; background: #9b718f; }
+.pool-dots button[aria-pressed="true"] span { background: var(--pool-accent); width: 16px; box-shadow: 0 0 9px #e9b6947a; }
+.pity-box { margin: 0 19px 11px; }
+.pity-box > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: #ead8df; }
+.pity-box .text-button { padding: 8px 0; }
+.pity-box progress { appearance: none; display: block; width: 100%; height: 7px; border: 1px solid #d6a68982; border-radius: 9px; background: #4b344f; overflow: hidden; color: #e9b294; }
+.pity-box progress::-webkit-progress-bar { background: #4b344f; }
+.pity-box progress::-webkit-progress-value { background: linear-gradient(90deg, #ac6e89, #f0bc99); }
+.pity-box progress::-moz-progress-bar { background: #e9b294; }
+.draw-actions { grid-template-columns: 1fr 1fr; padding: 0 19px; }
+.draw-actions .soft { flex-direction: column; gap: 2px; min-height: 55px; border-radius: 14px; font-size: 18px; }
+.draw-actions span { display: flex; align-items: center; gap: 4px; font: 13px/1.2 var(--sans); }
+.draw-actions svg { width: 17px; height: 17px; }
+.life-cover {
+  min-height: 188px;
+  background-position: 67% center;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+}
+.life-cover::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, #21152dc9, transparent 48%, #181220); }
+.guide-call { align-self: flex-start; margin: 0 19px 12px; min-height: 36px; font-size: 14px; }
+.life-list, .date-list { display: grid; gap: 10px; padding: 5px 16px 18px 30px; position: relative; }
+.life-list::before { content: ''; position: absolute; inset: 15px auto 30px 17px; width: 1px; background: linear-gradient(#cfa382ab, #805e7237); }
+.life-entry, .date-entry {
+  min-height: 74px;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  padding: 0 10px 0 0;
+  background: linear-gradient(90deg, #2c2036, #1d1724);
+  color: #f0dfd9;
+  border: 1px solid #8365817d;
+  border-radius: 9px;
+  text-align: left;
+}
+.life-entry::before { content: '✧'; position: absolute; top: 35%; left: -21px; color: #e5b28c; font-size: 16px; }
+.life-entry[data-locked="true"] { color: #d4c4d1; }
+.life-entry[data-locked="true"] .portrait { filter: saturate(.54) brightness(.68); }
+.landscape { width: 100%; height: 100%; min-height: 72px; border-radius: 7px 0 0 7px; }
+.landscape img { object-position: center 35%; }
+.life-entry strong, .date-entry strong { display: block; font: 600 clamp(19px, 5vw, 25px)/1.14 var(--serif); }
+.life-entry small, .date-entry small { display: block; margin-top: 5px; color: #e3cbd3; font-size: 12px; }
+.life-state, .date-status { color: #ffcca4; font-size: 12px; white-space: nowrap; text-align: right; }
+.life-entry[data-locked="true"] .life-state, .date-status { color: #e0c5d1; }
+.memory .segments { margin: 2px 0 16px; }
+.memory .date-list { padding: 0 16px 20px; }
+.date-response { color: #ffd7b0 !important; border-left: 2px solid var(--peach); padding-left: 9px; }
+.collection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 16px 16px; }
+.collection-card { position: relative; isolation: isolate; overflow: hidden; min-width: 0; aspect-ratio: .68; border: 1px solid #d6a984; border-radius: 9px; background: #30223a; padding: 0; }
+.collection-card .portrait { position: absolute; inset: 0; z-index: -1; }
+.collection-card > span:last-child { position: absolute; bottom: 0; left: 0; width: 100%; padding: 14px 6px 9px; background: linear-gradient(transparent, #1b101eef); color: #fae2cd; }
+.collection-card strong, .collection-card small { display: block; }
+.collection-card strong { font: 600 19px var(--serif); }
+.collection-card small { margin-top: 4px; font-size: 11px; }
+.empty-memory { padding: 25px 20px; color: #e2cbdc; }
+.empty-memory button { margin-top: 13px; }
+.accessories { margin: 0 16px 14px; }
+.accessories h2 { font: 600 22px var(--serif); margin-bottom: 7px; }
+.accessories ul { padding: 0; margin: 0; list-style: none; }
+.accessories li { display: flex; justify-content: space-between; color: #e9ccd8; padding: 6px 0; border-top: 1px solid #7d587556; font-size: 13px; }
+.pull-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+.pull-grid.single { grid-template-columns: minmax(100px, 175px); justify-content: center; }
+.pull-tile { min-height: 92px; position: relative; isolation: isolate; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; border: 1px solid #987694; border-radius: 6px; background: #30243b; }
+.pull-tile.r { border-color: #d4acd7; background: #44324f; }
+.pull-tile.ssr { min-height: 105px; border-color: #f1c18a; box-shadow: 0 0 12px #cb986646; }
+.pull-grid.single .ssr { min-height: 205px; }
+.pull-tile .portrait { position: absolute; inset: 0; z-index: -1; }
+.pull-label { display: grid; justify-items: center; gap: 2px; width: 100%; padding: 7px 3px 4px; font-size: 11px; white-space: normal; text-align: center; background: linear-gradient(transparent, #190e219b 28%, #190e21f9); }
+.pull-label b { color: #f4cb9b; }
+.item-glyph { position: absolute; top: 11px; font: 32px Georgia, serif; color: #edc5d8; }
+.detail-card { margin: 10px auto 0; width: min(57%, 220px); border: 1px solid #e6ae8c; border-radius: 9px; overflow: hidden; }
+.detail-card .portrait { aspect-ratio: .71; }
+.modal-body .choice-list { margin-top: 14px; }
+.modal-body .eyebrow { padding-right: 24px; font-size: 13px; }
+dialog { width: min(455px, calc(100vw - 24px)); max-height: calc(100dvh - 30px); }
+.modal-body h2 { font-size: 29px; }
+.modal-body .actions { gap: 7px; }
+.scene { display: flex; flex-direction: column; margin: 10px 10px 16px; min-height: auto; }
+.scene-art { min-height: clamp(203px, 33vh, 350px); }
+.scene-art img { object-position: center 36%; }
+.scene-credit { bottom: 10px; left: 14px; }
+.scene-panel { padding: 14px 15px 20px; }
+.scene-topline { margin-bottom: 9px; }
+.scene .line { font-size: 18px; margin-bottom: 15px; }
+.scene .choice { font-size: 14px; min-height: 44px; }
+.scene-divider { margin: 12px 0; }
+.subpage { margin: 13px 16px 20px; }
+.subpage-title { margin-bottom: 13px; }
+.subpage-title h1 { font-size: 31px; }
+.album-layout { grid-template-columns: 1fr; }
+.photo-canvas { width: min(73%, 290px); }
+.memory .subpage-title .eyebrow, .memory .subpage-title h1 { display: none; }
+@media (max-width: 350px) {
+  .topbar { padding-inline: 13px; }
+  .life-list, .date-list { gap: 7px; }
+  .life-entry, .date-entry { grid-template-columns: 65px minmax(0, 1fr) auto; gap: 7px; }
+  .identity-strip { font-size: 11px; }
+  .soft { padding-inline: 6px; }
+}
+@media (min-width: 570px) {
+  #phone { border-inline: 1px solid #6a455d77; }
+}
+@media (max-height: 730px) {
+  .pool-display { height: clamp(220px, 41dvh, 340px); margin-top: 13px; }
+  .pool-dots button { min-height: 31px; }
+  .topbar { padding-top: max(12px, env(safe-area-inset-top)); }
+}
+.symbol { display: inline-block; font: normal 1.18em/1 Georgia, "Songti SC", serif; color: currentColor; }
+.nav-icon .symbol { font-size: 27px; }
+.symbol.cards, .symbol.route, .symbol.crane { font-size: 0; width: 1rem; height: 1rem; position: relative; }
+.symbol.cards { transform: rotate(-9deg); border: 1px solid currentColor; border-radius: 2px; width: 13px; height: 19px; }
+.symbol.cards::after { content: '◇'; font: 13px/1 Georgia, serif; position: absolute; inset: 2px 0 0; text-align: center; }
+.symbol.route { border: 1px solid currentColor; border-radius: 48% 50% 54% 38%; transform: rotate(36deg); }
+.symbol.route::after { content: '✦'; font: 11px Georgia, serif; position: absolute; top: -5px; right: -4px; }
+.symbol.crane { width: 18px; height: 14px; background: currentColor; clip-path: polygon(0 30%, 44% 63%, 67% 0, 77% 49%, 89% 26%, 100% 38%, 87% 44%, 69% 87%, 32% 93%, 46% 73%); }
+
+.dock { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 5px; }
+.quick-actions {
+  position: absolute;
+  right: 11px;
+  top: max(74px, calc(env(safe-area-inset-top) + 61px));
+  z-index: 2;
+  display: grid;
+  gap: 5px;
+}
+.quick {
+  min-width: 46px;
+  min-height: 53px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  background: #201526bb;
+  border: 1px solid #dcb0927a;
+  border-radius: 10px;
+  color: #f9d5be;
+  font-size: 11px;
+}
+.quick .symbol { font-size: 20px; }
+.symbol.shop, .symbol.bag, .symbol.profile, .symbol.message, .symbol.gift, .symbol.camera {
+  width: 19px;
+  height: 15px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+.symbol.shop::before, .symbol.bag::before { content: ''; position: absolute; width: 8px; height: 5px; top: -6px; border: 1px solid currentColor; border-bottom: 0; border-radius: 5px 5px 0 0; }
+.symbol.profile::before { content: ''; border: 1px solid currentColor; border-radius: 50%; width: 4px; height: 4px; position: absolute; top: 2px; }
+.symbol.profile::after { content: ''; width: 9px; height: 4px; border: 1px solid currentColor; border-bottom: 0; border-radius: 100% 100% 0 0; position: absolute; bottom: 1px; }
+.symbol.message { border-radius: 6px; }
+.symbol.message::before { content: '···'; font: bold 13px Georgia, serif; position: absolute; top: -2px; }
+.symbol.message::after { content: ''; position: absolute; border-left: 1px solid currentColor; left: 3px; bottom: -3px; height: 4px; transform: rotate(28deg); }
+.symbol.gift::before { content: ''; height: 100%; border-left: 1px solid currentColor; }
+.symbol.gift::after { content: '∞'; font: 16px/1 Georgia, serif; position: absolute; top: -10px; }
+.symbol.camera::before { content: ''; border: 1px solid currentColor; border-radius: 50%; width: 7px; height: 7px; }
+.symbol.camera::after { content: ''; width: 6px; border-top: 2px solid currentColor; position: absolute; top: -4px; left: 3px; }
+.expansion {
+  position: relative;
+  min-height: calc(100svh - var(--dock-height));
+  background:
+    radial-gradient(ellipse at 80% 3%, #56304a71, transparent 48%),
+    radial-gradient(ellipse at 28% 44%, #4b2b454f, transparent 57%), #181220;
+}
+.expansion-header {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  justify-items: center;
+  padding-bottom: 10px;
+}
+.expansion-header h1 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(25px, 7.5vw, 35px);
+  text-align: center;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.expansion-header h1::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -8px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d3a69395, transparent);
+}
+.round-back, .round-tool {
+  color: #f4cbb4;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: #241827b8;
+  border: 1px solid #c3928478;
+  font: 24px/1 Georgia, serif;
+}
+.round-back { font-size: 30px; }
+.wallet-strip {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 7px 12px 12px;
+  color: #f9dccc;
+}
+.wallet-strip > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 1px 9px 1px 4px;
+  min-width: 116px;
+  min-height: 34px;
+  border-radius: 99px;
+  border: 1px solid #caa49169;
+  background: #24172aab;
+  font-size: 13px;
+}
+.prop {
+  display: block;
+  aspect-ratio: 1;
+  width: 62px;
+  flex: none;
+  background-image: var(--item-sheet);
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+  background-position: var(--px) var(--py);
+}
+.wallet-strip .prop { width: 32px; }
+.expansion .segments { padding-inline: 13px; gap: 4px; }
+.expansion .segments button { border-radius: 6px; min-height: 38px; }
+.expansion .segments button[aria-pressed="true"] { color: #39202e; background: linear-gradient(135deg, #f2cbb2, #d49486); box-shadow: inset 0 0 0 2px #f5d4bc55; }
+.store-hero {
+  display: grid;
+  align-items: end;
+  position: relative;
+  margin: 12px 13px;
+  min-height: 118px;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 1px solid #d4ad8d8c;
+  background-image: linear-gradient(90deg, #241929ee 3%, #211625b1 54%, transparent), var(--shop-art);
+  background-position: center, right center;
+  background-size: cover, auto 148%;
+  background-repeat: no-repeat;
+}
+.store-hero > div { padding: 12px 13px; }
+.store-hero h2 { color: #ffdbc3; font: 600 24px/1.15 var(--serif); letter-spacing: .09em; }
+.store-hero p, .item-feature p { color: #e7cbd6; font-size: 13px; line-height: 1.55; margin-top: 5px; }
+.sku-grid, .pouch-grid { padding: 0 13px 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sku, .pouch-tile {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  position: relative;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 4px 8px;
+  text-align: center;
+  color: #ffe0ca;
+  background: radial-gradient(ellipse at 50% 44%, #69425680, #342538 70%);
+  border: 1px solid #c79c8e86;
+  border-radius: 8px;
+}
+.sku .prop { width: clamp(51px, 17vw, 85px); filter: drop-shadow(0 5px 10px #eaa38223); }
+.sku strong, .pouch-tile strong { font: 650 clamp(15px, 4.45vw, 19px)/1.1 var(--serif); }
+.sku small { color: #e2c0cb; font: 12px/1.35 var(--sans); }
+.sku-price {
+  display: grid;
+  align-items: center;
+  min-height: 27px;
+  min-width: 74%;
+  padding: 3px 6px;
+  margin: 2px auto 0;
+  border: 1px solid #e3b596;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f1c6aa, #d99e8a);
+  color: #3a202e;
+  font: 650 14px/1 var(--serif);
+}
+.offer-detail { display: grid; justify-items: center; margin: 8px 0; font: 650 23px/1.2 var(--serif); color: #ffdbbc; }
+.offer-detail .prop { width: 102px; }
+.ledger-list { list-style: none; margin: 12px 0; padding: 0; }
+.ledger-list li { padding: 8px 0; display: flex; gap: 6px; justify-content: space-between; border-top: 1px solid #a47a9257; color: #f2d7de; font-size: 14px; }
+.ledger-list b { color: #ffcba4; text-align: right; }
+.item-feature { text-align: center; padding: 12px 12px 17px; }
+.prop-orbit {
+  width: clamp(140px, 44vw, 213px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid #db9a8f8a;
+  border-radius: 48%;
+  box-shadow: inset 0 0 38px #e2a4a233, 0 0 29px #b06d9b35;
+  position: relative;
+  margin: 5px auto 11px;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 52% 50%, #754a7880, #25172e 71%);
+}
+.prop-orbit::before, .prop-orbit::after { content: ''; position: absolute; inset: 29% -11%; border: 1px solid #dda8928c; border-radius: 50%; z-index: -1; transform: rotate(19deg); }
+.prop-orbit::after { transform: rotate(-30deg); border-style: dashed; opacity: .45; }
+.prop-orbit .prop { width: 89%; }
+.item-feature h2 { color: #ffe3cc; font: 600 27px/1.2 var(--serif); letter-spacing: .07em; }
+.item-feature .actions { justify-content: center; margin-top: 9px; gap: 7px; }
+.pouch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pouch-tile { padding-top: 10px; min-height: 95px; }
+.pouch-tile[aria-pressed="true"] { border-color: #ffcea8; box-shadow: inset 0 0 0 1px #ffcca895, 0 0 16px #de9d6350; }
+.pouch-tile .prop { width: clamp(49px, 15vw, 73px); }
+.pouch-tile strong { font-size: clamp(13px, 3.7vw, 16px); }
+.item-number { color: #ffe8d2; font-size: 12px; position: absolute; top: 5px; right: 6px; }
+.gift-choices { display: grid; gap: 8px; margin-top: 12px; }
+.gift-choice { display: grid; grid-template-columns: 54px 1fr auto; }
+.gift-choice.preferred { border-color: #e3b594; }
+.gift-choice .prop { width: 52px; }
+.gift-choice small { display: block; margin-top: 4px; color: #efc698; }
+.expansion.profile {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  min-height: max(615px, calc(100dvh - var(--dock-height) - env(safe-area-inset-bottom)));
+}
+.profile .profile-art { position: absolute; inset: 0; height: auto; }
+.profile .profile-art::after { background: linear-gradient(180deg, #1d1126d2, transparent 16%, transparent 35%, #1d1223a0 55%, #211627 78%); }
+.profile .profile-art > img { object-position: center 20%; }
+.profile-content { margin-top: auto; padding: 16px 17px 14px; }
+.profile .expansion-header { margin-bottom: clamp(175px, 30vh, 360px); }
+.profile-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 8px; }
+.profile-title .nameplate { margin: 0; }
+.profile-title > span { border: 1px solid #caa09575; border-radius: 20px; padding: 3px 7px; color: #f6d8cc; background: #2d1d32bf; font-size: 11px; }
+.bond-summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin: 9px 0 12px; color: #efd1bb; font-size: 13px; }
+.bond-summary strong { color: #ffd3ac; }
+.bond-summary progress { appearance: none; width: 100%; height: 8px; border: 1px solid #bc927c9c; border-radius: 9px; overflow: hidden; background: #4a344c; }
+.bond-summary progress::-webkit-progress-bar { background: #4a344c; }
+.bond-summary progress::-webkit-progress-value { background: linear-gradient(90deg, #b56884, #f5c48f); }
+.bond-summary progress::-moz-progress-bar { background: #eca991; }
+.profile-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.profile-actions button {
+  display: grid;
+  min-height: 57px;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  color: #ffe0d0;
+  background: #342233ce;
+  border: 1px solid #c79a8e77;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.profile-actions .symbol.heart { font-size: 20px; line-height: .75; }
+.profile-quote { margin: 8px 0; color: #ffe1c8; font-size: 14px; line-height: 1.48; }
+.bio { padding: 8px 0; border-top: 1px solid #c29a9259; border-bottom: 1px solid #c29a9259; color: #ecd1d8; font-size: 13px; line-height: 1.57; }
+.bio p:first-child { display: flex; flex-wrap: wrap; gap: 3px 12px; color: #f8d2b7; font-size: 12px; margin-bottom: 4px; }
+.profile .cast-switch { margin-top: 9px; }
+.profile .avatar { border-radius: 7px; }
+[data-theme="amber"] .encounter-art img { filter: sepia(.34) saturate(1.17) brightness(1.04); }
+[data-theme="violet"] .encounter-art img { filter: hue-rotate(24deg) saturate(1.05); }
+[data-theme="silver"] .encounter-art img { filter: saturate(.48) contrast(1.1) brightness(1.08); }
+.btn:disabled, .soft:disabled, .choice:disabled { cursor: default; opacity: .48; }
+@media (max-width: 355px) {
+  .quick-actions { right: 6px; }
+  .quick { min-width: 40px; }
+  .expansion-header { padding-inline: 8px; }
+  .sku-grid, .pouch-grid { gap: 6px; }
+}
+
+/* Mobile portrait stage */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overscroll-behavior-y:contain}
+body.reading{overflow:hidden}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:filter .15s,background-color .15s,border-color .15s}
+button:active:not(:disabled){filter:brightness(1.32);transition:none}
+button:focus:not(:focus-visible){outline:0}
+.quick,.cast-button,.profile-title>span,.collection-card small{font-size:12px}
+.dock button,.profile-actions button,.life-state,.date-status,.quick>span,.token-row,.pity-box>div{font-size:14px}
+.dock{background:linear-gradient(180deg,#211827f7,#140f1afc);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.dock button[aria-current]{color:#ffdaad}
+.dock button[aria-current] .game-icon{filter:drop-shadow(0 0 5px #f0b07e88);animation:glint .32s ease-out}
+.game-icon{flex:none;vertical-align:middle}
+.nav-icon .game-icon{width:25px;height:25px}
+#feedback{position:fixed;pointer-events:none;z-index:80;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));width:max-content;max-width:calc(var(--page) - 24px);text-align:center;font:550 14px/1.5 var(--sans);padding:10px 18px;letter-spacing:.03em;color:#ffdfb6;background:linear-gradient(120deg,#302038f7,#472735fa);box-shadow:0 8px 23px #0c071052,0 0 22px #e39b8b33;border:1px solid #efbe9299;border-radius:30px}
+.heart-bit{color:#ffd5ab;pointer-events:none;position:fixed;z-index:75;font-size:18px;line-height:1;filter:drop-shadow(0 1px 4px #cf4d5e);animation:float-away .8s both}
+.heart-bit:nth-child(3n+1){color:#ff9db1;font-size:23px}
+.sparks{position:absolute;pointer-events:none;inset:0 0 33%;overflow:hidden}
+.sparks i{position:absolute;top:26%;left:17%;width:3px;height:3px;background:#ffdfa4;border-radius:50%;box-shadow:0 0 8px 2px #ffc99088;animation:sparkle 5.8s -2s infinite}
+.sparks i:nth-child(2){left:80%;top:48%;animation-delay:-3s}
+.sparks i:nth-child(3){left:26%;top:74%;animation-delay:-4s}
+.sparks i:nth-child(4){left:72%;top:86%;animation-delay:0s}
+.sparks i:nth-child(5){left:10%;top:97%;animation-delay:-2.7s}
+.sparks i:nth-child(6){left:95%;top:72%;animation-delay:-1s}
+.sound-control{padding:0;width:40px;height:40px;display:grid;place-items:center;background:#20152491;border:1px solid #fccea16b;border-radius:50%;margin-left:auto;color:#ffd4b6}
+.sound-control .game-icon{width:20px;height:20px}
+.encounter-art::after{background:linear-gradient(180deg,#190f20bb,transparent 16%,transparent 37%,#180f1d70 53%,#170f20ea 72%,#181220 95%)}
+.encounter-art>.portrait img.sheet.stage{object-position:0 30%}
+.encounter-art>.portrait img.sheet.palace{object-position:100% 30%}
+.encounter .topbar{gap:7px;padding-inline:16px}
+.encounter .wordmark{white-space:nowrap}
+.quick{border-radius:11px;gap:4px;min-height:56px;min-width:48px;background:linear-gradient(145deg,#382536d6,#19101fc4);border-color:#edc09e68}
+.quick .game-icon{width:21px;height:21px}
+.spotlight{position:absolute;top:max(82px,calc(env(safe-area-inset-top) + 65px));left:12px;background:radial-gradient(ellipse at 50% 10%,#874050f2,#38192be0);border:1px solid #f2c699b0;border-radius:10px 10px 38% 38%/8px 8px 16px 16px;display:grid;justify-items:center;gap:3px;font-size:12px;color:#ffe1b8;padding:8px 6px 11px;box-shadow:0 3px 18px #38132344}
+.spotlight .game-icon{width:28px;height:28px;filter:drop-shadow(0 0 6px #ffb869)}
+.spotlight::after{content:'✦';position:absolute;bottom:-10px;color:#ffcb91}
+.character-tap,.solo-portrait,.pool-display,.pool-display button{touch-action:pan-y pinch-zoom}
+.character-tap{position:relative;align-self:stretch;padding:0}
+.character-tap .tap-label{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;white-space:nowrap;background:linear-gradient(90deg,transparent,#1c1123b8 18%,#1c1123b8 82%,transparent);padding:8px 25px;color:#ffdfc1;font-size:14px;text-shadow:0 1px 5px #1a0c13}
+.tap-label .game-icon{animation:beat 2.1s infinite; width:21px;height:21px}
+.encounter-line{animation:lift .27s ease-out;min-height:2.8em}
+.identity-strip span:last-child{color:#ffd1ce;background:#301a2cc4;border-color:#de909e80}
+.encounter-content .nameplate,.encounter-line,.profile-title,.profile-quote{text-shadow:0 2px 10px #100817b8}
+.cast-button,.profile-actions button{position:relative}
+.cast-button .avatar img{object-position:50% 15%}
+.cast-button[aria-pressed=true] .avatar{box-shadow:0 0 0 2px #241123,0 0 0 3px #eabe96ac,0 0 17px #f5ac6670}
+.cast-button[aria-pressed=true] .avatar img{filter:brightness(1.08)}
+.encounter-actions .soft{min-height:46px}
+.soft.primary{background:linear-gradient(130deg,#ffe0bb,#ecb597 47%,#dda085);box-shadow:inset 0 0 0 2px #af685142,0 4px 18px #cf875b24}
+/* A separate, full-screen illustration and progress tracker per personal pool. */
+.pool{min-height:calc(100svh - var(--dock-height) - env(safe-area-inset-bottom));min-height:calc(100dvh - var(--dock-height) - env(safe-area-inset-bottom));position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden}
+.pool .segments{padding:0 14px;gap:5px}
+.pool .segments button{font-size:clamp(14px,3.9vw,17px);min-height:40px;letter-spacing:.015em;padding-inline:4px;background:#1a1322cc}
+.pool .segments button[aria-pressed=true]{color:#241622;border-color:var(--pool-accent);background:var(--pool-accent)}
+.focus-pool{background:linear-gradient(var(--pool-ink),#16101e 85%)}
+.pool-sky{position:absolute;z-index:-1;inset:0 0 18%;overflow:hidden}
+.pool-sky .portrait{height:100%;width:100%;background:transparent}
+.pool-sky .portrait img{object-position:50% 22%;animation:pan-in .55s ease-out}
+.pool-sky::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#140d1fe0 0%,#140d1f80 14%,transparent 31%,transparent 47%,#1c11239c 72%,#16101e 99%)}
+.solo-portrait{flex:auto;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;text-align:left;width:100%;min-height:200px;padding:15px 23px 12px;background:transparent;border:0;color:#fff4e6;text-shadow:0 2px 12px #100b16}
+.solo-tag{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#190f1ddd 20%,#29152d55 85%,transparent);padding:2px 26px 2px 0;font-size:14px;letter-spacing:.075em;color:var(--pool-accent)}
+.solo-tag b{color:var(--pool-accent);font:italic bold 22px/1 Georgia,serif;text-shadow:0 0 10px var(--pool-ink)}
+.solo-name strong,.solo-name small{display:block}
+.solo-name strong{font:600 clamp(35px,10vw,50px)/1.15 var(--serif);letter-spacing:.09em;text-shadow:0 2px 12px #130c16,1px 1px 1px #261021}
+.solo-name small{margin-top:7px;line-height:1.35;font-size:14px}
+.solo-open{position:absolute;right:16px;bottom:49px;font:14px var(--serif);padding:9px 11px;color:#fff4ea;background:#1e1225b3;border:1px solid #f6d9bd80;border-radius:35px}
+.pool-switch{margin:4px 16px 6px}
+.pool-switch .cast-button[aria-pressed=true] .avatar{box-shadow:0 0 0 2px #241123,0 0 0 3px var(--pool-accent);border-color:var(--pool-accent)}
+.pool-switch .cast-button[aria-pressed=true]{color:var(--pool-accent)}
+.pool-switch i{position:absolute;right:12%;top:0;background:#ff978c;border:1px solid #ffebd0;box-shadow:0 0 8px #f87e98;border-radius:50%;width:9px;height:9px}
+.token-row{display:flex;align-items:center;gap:7px;border:0;border-block:1px solid #ebc2ca2f;color:#f0d2fb;padding:6px 4px;min-height:42px;background:linear-gradient(90deg,transparent,#ca8ad515,transparent);margin:4px 19px 0}
+.token-row span,.book-label span{margin-left:auto;color:#e4cadb;font-size:13px}
+.token-row b{color:#e6b7ff;font:italic 600 18px Georgia,serif}
+.accessories .token-row{width:100%;margin-inline:0}
+.book-label{display:flex;margin:0 16px 14px;color:#ffdeb9;font-size:14px;align-items:center}
+.pity-box>div{min-height:43px}
+.pity-box b{color:var(--pool-accent);font-size:17px}
+.pity-box .text-button{margin-left:auto;font-size:14px;min-height:40px;color:var(--pool-accent)}
+.pity-box .text-button+.text-button{margin-left:5px}
+.pity-box progress::-webkit-progress-value{background:var(--pool-accent)}
+.classic .pool-display{flex:auto;max-height:490px}
+.focus-pool .draw-actions .primary{background:linear-gradient(135deg,#fff3df,var(--pool-accent) 72%);border-color:var(--pool-accent);color:#241726}
+.draw-actions button{position:relative;overflow:hidden}
+.draw-actions .primary::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(114deg,transparent 38%,#fffbec85 49%,transparent 62%);animation:gleam 4s ease infinite}
+dialog{max-height:calc(100vh - 44px);max-height:calc(100dvh - 33px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain;overflow:auto;border-radius:18px;background:radial-gradient(ellipse at 10% 0,#5431498f,transparent 50%),#1c1525;box-shadow:0 15px 70px #120718a6}
+dialog::backdrop{background:#0c0513ac}
+.modal-body{padding:20px;animation:lift .18s ease-out}
+.modal-body .eyebrow{letter-spacing:.09em;color:#ecc39e;display:block;padding-right:32px}
+.modal-body h2{font-size:26px;color:#fff0dd;letter-spacing:.05em}
+.modal-body .close{height:44px;width:44px;right:4px;top:5px;z-index:1}
+.modal-body .actions{margin-top:14px}
+.modal-body .actions .text-button{font-size:14px;min-height:44px}
+.modal-body .actions .soft{flex:auto;font-size:15px}
+.modal-body .meta-hint,.receipt-line{font:14px/1.6 var(--sans);color:#d7bed0}
+.modal-body .chat-lead{display:flex;align-items:flex-start;gap:11px;margin-block:17px}
+.chat-lead .avatar{flex:none;width:46px;height:46px}
+.chat-lead img{object-position:center 15%}
+.modal-body .chat-lead p{margin:0;padding:10px 14px;border-radius:3px 15px 15px;border:1px solid #d8a5a63b;background:linear-gradient(145deg,#4c3448,#35243c);font-size:16px;color:#ffefe6}
+.outgoing{width:fit-content;max-width:84%;padding:10px 15px;margin:20px 0 0 auto;background:#e3b6a6;color:#2a1a28;border-radius:15px 3px 15px 15px}
+.response{border-radius:12px;background:linear-gradient(120deg,#402d42,#2c2035);font-size:16px}
+.response::before{content:'✧';color:#f1c19b}
+.incoming{animation:lift .32s .08s both}
+.ribbon{padding:10px 4px;margin:13px auto 4px;text-align:center;font-size:14px;color:#ffdcaa;background:linear-gradient(90deg,transparent,#d98a6e20,transparent);border-block:1px solid #ffdbbd2e;line-height:1.5}
+.scene-inset{position:relative;overflow:hidden;margin:12px 0;border-radius:11px}
+.scene-inset .portrait{height:clamp(115px,22dvh,192px)}
+.scene-inset img{object-position:50% 20%}
+.scene-inset em{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#191122ef);padding:22px 12px 8px;color:#fff2d7;font:14px var(--serif)}
+.modal-body .detail-card{width:min(54%,23vh);margin:8px auto 12px}
+.charm-art{display:grid;place-items:center;margin:18px auto;width:118px;height:118px;border:1px solid #f0baff75;border-radius:50%;color:#ffdbfa;background:radial-gradient(#a16c97,#3c2745 68%);box-shadow:inset 0 0 0 6px #271829a1,0 0 30px #b37fa658}
+.charm-art svg{width:65px;height:65px;stroke-width:.9;transform:rotate(-13deg)}
+.pull-grid:not(.single){grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.pull-grid:not(.single) button{grid-column:span 2}
+.pull-grid:not(.single) button:last-child{grid-column:3/span 2}
+.pull-tile{padding:0;min-height:clamp(85px,12vh,115px);animation:open-card .35s calc(var(--i)*.056s) both}
+.pull-grid:not(.single) .ssr{min-height:92px}
+.pull-tile.ssr{box-shadow:0 0 15px #fdac687c;border:2px solid #ffe0a2}
+.pull-tile.sr{background:radial-gradient(ellipse at 50% 30%,#935597,#36253e);border-color:#dfa3ff}
+.pull-tile.sr .game-icon,.pull-tile .prop{position:absolute;top:3%;height:54%;width:auto;aspect-ratio:1}
+.pull-tile.sr .game-icon{top:12%;width:33px;height:33px;color:#ffdbfd}
+.pull-label{font-size:12px;padding:7px 1px 4px;gap:0;background:linear-gradient(transparent,#180f22d9 35%,#180f22)}
+.pull-label b{letter-spacing:.09em}
+.single .pull-tile{min-height:185px}
+.single .pull-label{font-size:16px;padding:14px 2px}
+.pull-tile.sr .pull-label b{color:#ecbaff}
+.pull-tile.ssr .pull-label b{color:#ffd485}
+.pull-tile .fresh{position:absolute;top:0;left:0;font:12px/1.5 var(--sans);color:#3b1d2a;padding:0 5px;background:#f9ca9b;border-bottom-right-radius:8px}
+.pull-tile.ssr::after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,transparent 33%,#fff6 50%,transparent 65%);animation:gleam 2.75s .4s infinite;pointer-events:none}
+@keyframes float-away{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.17)}26%{transform:scale(.96)}32%{transform:scale(1.1)}}
+@keyframes sparkle{0%{opacity:0;transform:translate(0,10px)}35%{opacity:.85}100%{opacity:0;transform:translate(10px,-75px)}}
+@keyframes open-card{from{opacity:.12;transform:perspective(400px) rotateY(81deg) scale(.86)}to{opacity:1;transform:perspective(400px) rotateY(0)}}
+@keyframes pan-in{from{transform:scale(1.045)}to{transform:scale(1)}}
+@keyframes lift{from{transform:translateY(6px);opacity:.3}to{transform:translateY(0);opacity:1}}
+@keyframes gleam{0%{transform:translateX(-100%)}32%,100%{transform:translateX(105%)}}
+@keyframes glint{50%{transform:scale(1.12)}}
+@media(max-height:730px){
+ :root{--dock-height:61px}
+ .dock button{min-height:59px;gap:2px}
+ .topbar{padding-bottom:8px}
+ .encounter{min-height:max(500px,calc(100dvh - var(--dock-height) - env(safe-area-inset-bottom)));grid-template-rows:auto minmax(150px,1fr) auto}
+ .encounter .character-tap{min-height:150px}
+ .encounter-content{padding-bottom:8px}
+ .encounter-line{margin:4px 0 6px}
+ .quick{min-height:48px}
+ .cast-switch{margin-top:8px}
+ .quick-actions{top:max(64px,calc(env(safe-area-inset-top) + 54px))}
+ .spotlight{top:max(65px,calc(env(safe-area-inset-top) + 53px))}
+ .cast-button .avatar{width:min(10.8vw,44px)}
+ .solo-portrait{padding:10px 17px;min-height:178px}
+ .solo-open{bottom:43px}
+ .pool-switch{margin-bottom:2px}
+ .draw-actions .soft{min-height:49px}
+ .pool .segments button{min-height:38px}
+ .pity-box>div,.token-row{min-height:37px}
+}
+@media(max-width:365px){
+ .topbar h1.wordmark{font-size:20px;letter-spacing:.025em}
+ .encounter .topbar,.pool .topbar{gap:5px;padding-inline:10px}
+ .crane-balance{padding-inline:7px}
+ .soft{font-size:15px}
+ .modal-body{padding:17px 14px}
+ .quick>span,.cast-button{font-size:12px}
+ .solo-name small{font-size:13px}
+ .pity-box>div,.pity-box .text-button{font-size:13px}
+ .pull-label{font-size:12px}
+ .solo-name strong{font-size:32px}
+ .solo-open{font-size:13px;padding:7px 9px}
+ .identity-strip span{padding-inline:6px}
+}
+@media(max-height:610px){
+ .quick{min-width:41px;min-height:44px;gap:1px}
+ .quick-actions{gap:3px}
+ .tap-label{font-size:13px!important}
+ .pool-switch .avatar{width:33px}
+ .solo-portrait{min-height:145px;gap:4px;padding-bottom:9px}
+ .solo-open{bottom:39px}
+ .solo-name small{margin-top:4px}
+ .pity-box{margin-bottom:7px}
+ .encounter-art::after{background:linear-gradient(180deg,#140b1daa,transparent 20%,transparent 32%,#170e1bc9 55%,#181220 86%)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .sparks,.draw-actions .primary::after,.pull-tile.ssr::after{display:none}
+}
+
+dialog[data-revealing] .modal-body{display:none}
+dialog[data-revealing]{max-width:min(88vw,410px,55vh);overflow:hidden;border-color:#ffe6ad;box-shadow:0 0 65px #ffce8659}
+.reveal{width:100%;aspect-ratio:2/3;display:block;position:relative;overflow:hidden;border:none;padding:0;isolation:isolate;background:#34213d;outline:1px solid #ffdfa88a;outline-offset:-6px}
+.reveal>.portrait{position:absolute;inset:0;z-index:-1;animation:pan-in 1s cubic-bezier(.17,.8,.34,1)}
+.reveal::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,#130d1ced,#2f1727a8 25%,transparent 58%)}
+.reveal::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 20%,#fff5db77 40%,#fff3d4c2 53%,transparent 76%);animation:flash-in 1s ease-out both}
+.reveal-copy{position:absolute;inset:auto 0 5%;display:grid;gap:9px;justify-items:center;color:#ffe5ae;text-shadow:0 2px 12px #170616;animation:lift .5s both}
+.reveal-copy em{font:italic bold 32px/1 Georgia,serif;color:#ffe5a5;text-shadow:0 0 13px #ffc371}
+.reveal-copy b{font:600 clamp(28px,9vw,46px)/1.2 var(--serif);letter-spacing:.1em;color:#fff1dc}
+.reveal-copy span{font:18px var(--serif);letter-spacing:.1em}
+.reveal-copy small{font-size:13px;color:#ffe7d4;margin-top:9px}
+@keyframes flash-in{from{transform:translateX(-94%)}to{transform:translateX(108%)}}
+@media (max-height:620px){
+ .pull-grid:not(.single){gap:4px}
+ .pull-grid:not(.single) button,.pull-grid:not(.single) button.ssr{min-height:72px}
+ .pull-grid:not(.single) .pull-label{font-size:12px;line-height:1.14}
+ .pull-grid:not(.single) .game-icon{width:26px;height:26px}
+ .modal-body{padding-block:14px}
+ .modal-body h2{margin:4px 0 6px;font-size:23px}
+ .ribbon{padding:7px 0;margin-top:8px}
+ .modal-body .actions{margin-top:9px}
+ .pool-sky{top:4%}
+}
+.simple-modal:not([open]){display:none}
+.simple-modal[open]{display:block;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;z-index:99;box-shadow:0 0 0 150vmax #0d0914c9;max-height:90vh;overflow:auto}
+@supports not (height:100svh){
+ .pool,.encounter,.profile{min-height:calc(100vh - 70px)}
+ .pool-display{height:41vh}
+ .scene-inset .portrait{height:140px}
+ .pull-tile{min-height:90px}
+ .solo-portrait{min-height:235px}
+ .encounter-art>.portrait{height:100%}
+}
+
+:root { --item-sheet: url("./assets/item-sheet.png"); }</style>
+</head>
+<body>
+<div id="phone">
+  <main id="app"></main>
+  <nav class="dock" aria-label="游戏导航"></nav>
+</div>
+<div id="feedback" hidden aria-hidden="true"></div>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="announcement" class="visually-hidden" role="status"></div>
+<script>
+const art = {"blade": "./assets/blade.jpg", "board": "./assets/board.jpg", "double": "./assets/double.jpg", "fleet": "./assets/fleet.jpg", "hero": "./assets/hero.jpg", "heart-fleet": "./assets/heart-fleet.jpg", "heart-board": "./assets/heart-board.jpg", "heart-palace": "./assets/heart-palace.jpg", "heart-stage": "./assets/heart-stage.jpg", "heart-blade": "./assets/heart-blade.jpg", "encounter": "./assets/encounter.jpg"};
+const worlds = [
+  {
+    id: 'stage', world: '娱乐圈', name: '顾闻洲', role: '顶流演员', identity: '被雪藏的实力派演员',
+    chapter: '顶流归来', location: '试镜棚 · 开拍前夕', color: '#ca847e',
+    objective: '夺回试镜机会，让完整的表演被看见。',
+    opening: [
+      ['林知遥', '解约通知送到时，前经纪人已经站在试镜棚外。她带来的镜头正对着我，等我灰头土脸地走出去。'],
+      ['顾闻洲', '剧本都拿到了，舍得只读封面？还有一台镜头开着。一个人试，还是缺个搭档？']
+    ],
+    moves: [
+      ['请导演保留一镜到底', '我请导演留下未经剪辑的原始素材，把被调换的试镜段落一口气演完。玻璃外，前经纪人的手机慢慢放了下去。'],
+      ['邀请顾闻洲做即兴对手', '他把自己的椅子拖进影棚。我临时改了一句台词，他怔了一秒，照着我的节奏接住了。'],
+      ['把突然换页的剧本交给场记', '场记收下被替换的页码，答应留档。我保住了补试资格，暂时还没有当面拆穿对方。']
+    ],
+    pivot: ['顾闻洲', '要我替你发声明，也行。可我更想知道——你想让他们先看到什么？'],
+    alliances: [
+      ['我自己公开原片，你替我守住直播', '他把直播控制台让给我：“行。你的戏，你开口。我在这儿。”'],
+      ['我会独立提交证据，先不回应舆论', '他把素材备份交给我，撤走了围在门口的人。试镜后要说的话，我们暂且留在了那道门里。']
+    ],
+    signal: '等导演回话时，顾闻洲垂着眼，拇指沿食指侧轻蹭了两次。监视器里，他听见我叫他的名字，才抬起了头。',
+    closings: ['导演把主角剧本推到我面前。顾闻洲在众人还没反应过来时先鼓了掌。', '一场试镜顺利录完。走出片场时，他问我下一次还需不需要对手。', '我留下了原片与自己的名字。下一场戏如何开拍，由我来决定。'],
+    photo: '一镜到底'
+  },
+  {
+    id: 'palace', world: '宫斗', name: '谢停云', role: '皇城司指挥使', identity: '被贬冷宫的贵妃',
+    chapter: '冷宫归来', location: '冷宫 · 夜审', color: '#7cadab',
+    objective: '保住密诏，从冷宫旧案里找到能当堂出示的证据。',
+    opening: [
+      ['林知遥', '送酒的人站在廊下，等我饮尽。空了三年的冷宫暗墙里，偏偏藏着一封先帝留下的密诏。'],
+      ['谢停云', '酒先放下。娘娘，我奉命来问遗诏的去向。你若有别的说法，我今夜只听这一遍。']
+    ],
+    moves: [
+      ['查验宫籍，把送酒人与假印对上', '两本宫籍的戳记不同，送酒的人也不在夜值名册里。我把两处矛盾抄在同一张纸上。'],
+      ['请谢停云封存酒盏和内侍证词', '他唤来书记，将盏与口供逐件封存，并在封条上亲笔签名。我看见他没有报自己的上峰。'],
+      ['藏好密诏，先避开今晚的审问', '我把密诏藏回墙后，将酒盏推离手边。暂时安全了，但明日还得有人肯作证。']
+    ],
+    pivot: ['谢停云', '我能封住御前那扇门一刻钟。至于进去以后说什么，听你的。'],
+    alliances: [
+      ['我亲自呈证，你护送证人入殿', '谢停云侧身让路：“好。臣在门外，等你亲口叫我。”'],
+      ['我会亲呈密诏，证人留在安全处', '他将证词的副本留给我。到殿前时，只有我的脚步声穿过石阶。']
+    ],
+    signal: '石门将启，谢停云垂眼，拇指沿食指侧轻蹭了两次。那动作比袖口压住的雨声还轻。',
+    closings: ['偏殿灯火未熄，旧案终于奉旨重审。我走出殿门时，谢停云仍站在约定的地方。', '密诏有了见证人。过宫门时，他把自己的伞递给我，只问我明日几时再来。', '冷宫的门已从里面打开。我把密诏收入袖中，决定下一步去见谁。'],
+    photo: '冷宫夜雨'
+  },
+  {
+    id: 'board', world: '豪门商战', name: '裴时衍', role: '裴氏财团董事局主席', identity: '被排除在董事会外的继承人',
+    chapter: '真千金归来', location: '林氏董事会 · 临时表决', color: '#a18ac5',
+    objective: '用信托与审计证据拿回表决主动权。',
+    opening: [
+      ['林知遥', '董事会将在正午投票。议程最后一行写着“股权交割”，我的名字却被从受益人名单里抹掉了。'],
+      ['裴时衍', '审计原件在这里。你要查它，还是陪我进去，听他们亲口解释这一笔账？']
+    ],
+    moves: [
+      ['比对信托原件和被替换的签章', '签章日期比受托协议早了整整三天。我标出错页，请审计方为原件单独签注。'],
+      ['请裴时衍和我一起完成交叉核对', '我们把两套编号摆在桌面上核到最后一页。他递给我笔，在我的那一列下留出结论的位置。'],
+      ['先申请延期，为核对争取时间', '秘书确认延期申请已送达。原先那份议程暂时失效，而我的表决权还悬着。']
+    ],
+    pivot: ['裴时衍', '我的表决票在桌上。如果你愿意，我签委托，你来决定这张票投给谁。'],
+    alliances: [
+      ['接下授权，我亲自提交动议', '我把两份审计附件放到议程最上面。他收起替我写好的发言稿，只留下签好的授权。'],
+      ['我只用自己的股份提出复核', '裴时衍收回了那张授权，在会议记录上签名做证。动议由我独自提出。']
+    ],
+    signal: '计票的那几秒，裴时衍垂眼，拇指沿食指侧轻蹭了两次。他看上去依然从容，我却想起了另一张桌子。',
+    closings: ['新议程通过。散会时他递来一张空白协议：“下一次合作的条款，你先写。”', '董事会同意复核文件。裴时衍留下两杯咖啡，在我旁边等正式通告。', '交割没有按他们的时间表走。我取回桌上的材料，准备继续追查。'],
+    photo: '第二份协议'
+  },
+  {
+    id: 'blade', world: '修仙', name: '谢无妄', role: '天衡剑尊', identity: '重塑剑骨归来的剑修',
+    chapter: '剑骨归来', location: '天衍宗 · 归墟禁地', color: '#9cbde0',
+    objective: '揭开禁阵的真相，解开扣住弟子灵根的阵眼。',
+    opening: [
+      ['林知遥', '重返归墟那日，我在石壁里听见了熟悉的剑鸣。阵下困着的弟子，也曾和我一样被夺去灵根。'],
+      ['谢无妄', '剑随我，路由你选。你看见的阵纹，我在这里守了三年，只等一个能认得它的人。']
+    ],
+    moves: [
+      ['先辨认阵纹，找出灵根回流之处', '我按石壁上的剑痕推到第四道回路。被藏在假阵眼里的命灯，终于在我们面前亮起。'],
+      ['请谢无妄与我分守两道阵门', '他一点头，任由我安排站位。我们各自护住一道阵门，几名被困弟子摸到了出去的路。'],
+      ['先把离出口最近的弟子带出去', '雾里能听清两个人的脚步。我们先送他们离开，阵门仍在后方震响。']
+    ],
+    pivot: ['谢无妄', '守界盟的人可以为你稳住禁阵。阵眼就在前面，最后如何落剑，我听你的。'],
+    alliances: [
+      ['请他护住弟子，我来断开阵眼', '我点出灵力回流的时机，他挡下倒卷的阵风。阵中的剑鸣第一次回到我手里。'],
+      ['我独自守住阵眼，暂时封住阵口', '他照约退到石门外。我用剩下的剑意封住阵口，为弟子争得喘息。']
+    ],
+    signal: '雾散之前，谢无妄垂眸，拇指沿食指侧轻蹭了两次。山风一下安静，我险些叫出了另一个名字。',
+    closings: ['命灯依次归还给原主。他把剑横在掌心，问我下一次要去哪里，并等我先走。', '获救的弟子在山道尽头等天明。谢无妄坐到我身侧，说日出还要半个时辰。', '归墟重新安静下来。我把阵图收进袖里，带着弟子走出旧山门。'],
+    photo: '并肩之约'
+  },
+  {
+    id: 'fleet', world: '星际', name: '陆沉星', role: '远征舰队总指挥', identity: '边境舰队新任统帅',
+    chapter: '星海统帅', location: '边境星域 · 联合舰桥', color: '#a2a9ef',
+    objective: '找回边境救援舰，将联邦异常实验存档。',
+    opening: [
+      ['林知遥', '最后一艘救援舰从星图上消失前，通讯员只来得及报出一个残缺坐标。高层却命令撤离。'],
+      ['陆沉星', '旗舰正空着副驾驶的位置。坐标我留了备份，你想先重算它，还是我陪你去调航行记录？']
+    ],
+    moves: [
+      ['校正星图，查明异常源和救援坐标', '失踪前的信号在边缘折回了一次。我重画坐标，找到了救援舰和实验记录的残存信标。'],
+      ['和陆沉星一起复核两艘舰的记录', '他开放了旗舰的完整记录，我们在同一段空白时间里捕到一声求救。'],
+      ['先下令撤出民用船队', '最后一艘民船脱离边境。我守在舰桥等回波，失踪舰的信号仍然时断时续。']
+    ],
+    pivot: ['陆沉星', '前面要有一艘船稳住回程信标。我可以去。你指挥，还是我们一起？'],
+    alliances: [
+      ['共同执行，由我下达救援指令', '我安排两舰交替接手信标。他在公频第一个回复：“收到，林统帅。”'],
+      ['我留在舰桥，独立完成记录和调度', '他替我守住回程航路。我按自己的方案调开舰队，把异常记录发回了联邦。']
+    ],
+    signal: '启动倒数里，陆沉星低头，拇指沿食指侧轻蹭了两次。片刻后他用熟悉的语气叫我：“林知遥，你在吗？”',
+    closings: ['救援舰依次归队。公频已切断，陆沉星在我的私人频道里又问了一次：“你在吗？”', '舰船驶过稳定的边境线。他把通话频道留给了我，说回来以后还可以慢慢聊。', '撤离事毕，我在新星图上写下返回的路线。远处还有未答的呼救，我记得。'],
+    photo: '星海回音'
+  }
+];
+
+const traits = [
+  ['身份任务', '完成当前世界的核心目标'],
+  ['双向共鸣', '在关键处与对方建立信任'],
+  ['自主选择', '由林知遥作出并承担决定'],
+  ['隐藏共鸣', '记录似曾相识的小动作']
+];
+
+function evaluate(choices) {
+  const investigation = [
+    [2, 0, 1], [1, 1, 0], [0, 0, 1]
+  ][choices[0]];
+  const partnership = [
+    [1, 2, 1], [1, 0, 1], [0, 0, 0]
+  ][choices[1]];
+  const scores = investigation.map((score, i) => score + partnership[i]);
+  const conditions = [...scores.map(score => score >= 2), choices[2] === 0];
+  const [task, trust, agency, gesture] = conditions;
+  if (!task) {
+    return { grade: scores[0] ? 'B' : 'C', conditions, ending: 2 };
+  }
+  if (!trust) {
+    return { grade: scores[1] ? 'S' : 'A', conditions, ending: 2 };
+  }
+  if (agency && gesture) {
+    return { grade: 'SSS', conditions, ending: 0 };
+  }
+  return { grade: 'SS', conditions, ending: 1 };
+}
+
+// Each signal belongs to one parallel world. IDs are also the stable save keys.
+const signals = {
+  stage: {
+    title:'落日加映', color:'#ffc19c', hue:'#a74b3c', token:'末场票根', charm:'ticket',
+    tokenNote:'一张没写座位号的电影票。背面是他的字迹，旁边还留着一个小小的空格，刚好能填上你的名字。',
+    quote:'散场再晚，屋顶也会为你多亮一盏灯。',
+    prologue:'天台上只剩两把椅子。顾闻洲把一截胶片举到落日里，最后一格里，你正朝镜头外的人笑。',
+    ask:'“林老师，这条拍糊了。再来一次？”',
+    branches:[['对镜头外的他再笑一次','他没抬相机。直到你忍不住笑出声，他才说：“这次记在我这里了。”他点了点自己的眼睛。'],['把镜头转向他','他下意识摆出完美的侧脸。你喊了声“顾闻洲”，快门响的那一刻，他笑得露出了虎牙。']],
+    touch:[['替他理好刘海','林老师，发型师可没说要把我耳朵也弄红。'],['迎上他的目光','眨眼就算输？好吧，我刚才故意输的。'],['碰了碰他的袖口','下一场是牵手戏。要不要先跟我排练一下？']],
+    box:'那我把这个匣子放在手边，专门收我们俩没舍得扔的电影票。',
+    chat:[
+      ['今天辛苦了。','有给我留位置吗？'],
+      ['有一场即兴戏，导演问我当时在想谁。要听实话吗？','让我猜猜，女主角？','那你怎么回答的？','不够准确。是喊了停还在替我接戏的林知遥。','我说，得先问问她愿不愿意被写进片尾。'],
+      ['明天我休息。你来当一天导演，好不好？','第一场，睡到自然醒。','第一场，去天台等日出。','这个导演我喜欢。第二场能不能是一起吃午饭？','那我今晚就去占位。带两杯热可可，少糖，对吧？']
+    ]
+  },
+  palace: {
+    title:'一伞春迟', color:'#aee5d9', hue:'#21656b', token:'白梅笺', charm:'flower',
+    tokenNote:'笺上不记朝事，只画了从偏殿到宫门的长廊。每个容易积水的地方都点了一朵梅花。',
+    quote:'这一路，臣想走得慢些。',
+    prologue:'一枝湿梅垂在宫墙外。你刚伸手，伞便斜过来。谢停云的肩头已经洇开一团深色。',
+    ask:'“今夜无事要禀。臣只是想，送你回去。”',
+    branches:[['拉他往伞里靠近些','“这样便好。”他低声说。走了很远你才发现，伞柄上多了一只手，正稳稳地护着你的指尖。'],['问他可否只唤我的名字','他停下脚步，像是把两个字在心里演练了千百遍。檐下一滴雨落了下来。“知遥。”']],
+    touch:[['替他拂落一片花瓣','花在发间么？方才低头，只顾着听你说话。'],['悄悄打量他','若有话要问，臣知无不言。若只是想看……也无妨。'],['牵住他的衣袖','臣在。慢一些，石阶上有水。']],
+    box:'这匣子有两把钥匙。你留一把，随时来取臣写给你的信。',
+    chat:[
+      ['值守一夜，辛苦了。','你一直在这里等我？'],
+      ['今夜宫门落锁前，还有半个时辰。你想去哪儿？','去看西角楼的灯。','就在这里听雨吧。','我知道一条近路。只是到了楼上，风有些大，披上这个。','好。廊下那块砖最暖，我方才替你试过了。'],
+      ['你上回夹在案卷里的花，臣已收好了。','当心被别人发现。','下次换你送我。','放心。锁得比密报还严，连副使都没见过。','早就备好了。摊开手，小心这枝梅上的雨。']
+    ]
+  },
+  board: {
+    title:'玫瑰休市', color:'#ffb4c8', hue:'#86264b', token:'烫金名片', charm:'seal',
+    tokenNote:'名片背后写着他的私人号码。下方那行“仅限工作时间”被他亲手划掉了。',
+    quote:'今晚的邀约，留给我一点胜算？',
+    prologue:'零点的电子屏停在最后一个报价。裴时衍合上电脑，从身后拿出一枝玫瑰，指腹上还粘着剪断的丝带。',
+    ask:'“这回没让秘书代办。林总肯不肯签收？”',
+    branches:[['用他袖口的丝带打个结','他抬高手腕，配合得出奇。第二天晨会，那截细红丝带依然系在他的表带旁。'],['要他先说花语','“我练了三遍，还是有点紧张。”他低头看你，“想见你。这句算吗？”']],
+    touch:[['理了理他的头发','这个角度方便吗？我可以再低一点。'],['等他先移开视线','这么看着我，下一轮我可就要让步了。'],['轻碰他的领带','歪了？那劳烦林总，替我调整到你喜欢的位置。']],
+    box:'我想借一只格子，放我们第一次谈判时，你写给我的那张便签。',
+    chat:[
+      ['签下那一页，全靠你的配合。','咖啡还剩一杯吗？'],
+      ['今天有一个半小时空档。你的建议呢？','把手机关了。','陪我去街角吃面。','已经关了。接下来你说的每一个字，我都听得见。','好。上次你说多放葱的那家？我认得路。'],
+      ['有人想长期预约你的周五晚上。','先报上姓名。','我得看看诚意。','裴时衍。你可以直接叫时衍，申请表也这么填。','已经推掉了半年的周五应酬。今晚先来接你，可以吗？']
+    ]
+  },
+  blade: {
+    title:'初雪照心', color:'#ffdfb0', hue:'#726b99', token:'霜花玉佩', charm:'jade',
+    tokenNote:'玉佩里凝着一小片终年不化的雪。握得越久，触手反倒越暖。',
+    quote:'我等天明，也等你醒。',
+    prologue:'日光越过山脊。谢无妄摊开手，昨夜冻住的梅枝在他掌心开了一朵。你听见他很轻地松了口气。',
+    ask:'“山巅太冷。若你喜欢，我将这枝春色留给你。”',
+    branches:[['和他一起栽在窗下','他挽起衣袖，把第一捧松土交给你。“来年春日，”他想了想又改口，“往后每一个春日，都来看看吧。”'],['替他把花簪在发间','他一动不动地等你簪好。直到晚课散去，满山弟子都在猜，剑尊今日为何总是抬手去护那朵花。']],
+    touch:[['将银发拨到耳后','发上有雪？手若冷了，给我。'],['看着他不说话','我习惯了入定，今日却静不下心。你知道缘由。'],['轻拉他的衣角','不必拉着。我不走。']],
+    box:'匣内留了一缕山岚。你若想见天衡山，打开便是。',
+    chat:[
+      ['今日也该歇一歇了。','你也会盼着日出吗？'],
+      ['昨夜山中落雪。可要去看？','我怕冷。','比谁先到听雪台。','先伸手。暖玉给你了，回来的路上我再替你温一遍。','好。让你三步。若是我输了，便替你煮茶。'],
+      ['今日做了两盏茶。火候还欠一些。','那就一起等。','我偏爱这盏淡的。','嗯。水沸之前，能否再给我讲讲你的来处？','记下了。往后你的那盏，早半刻出汤。']
+    ]
+  },
+  fleet: {
+    title:'掌心引力', color:'#b3c9ff', hue:'#414994', token:'双星坐标', charm:'planet',
+    tokenNote:'一枚能在暗处发亮的星图芯片。将两条航线叠在一起，交点恰好是返航日。',
+    quote:'报告，观测到一颗正在向你靠近的心。',
+    prologue:'舷窗熄灯。陆沉星把一颗微型行星托到你面前，蓝色光环投在他的鼻梁上。这是你们起航那天路过的第一颗星。',
+    ask:'“它绕一圈刚好是我们分别的时间。给它起个名字？”',
+    branches:[['叫它「归航」。','他郑重地把名字录进星图。下一秒，耳机里传来他的声音：“陆沉星请求归航。目的地，你身边。”'],['写下两人的呼号。','“两个呼号共用一颗星？”他笑着把光环套在你指尖，“那以后，谁都别想单独出发。”']],
+    touch:[['碰乱他的额发','指挥官，你刚刚干扰了我的发型系统。申请再来一次。'],['与他对视三秒','心率超标。别紧张，是我的。'],['轻叩他的肩章','收到，切换到私人频道。说吧，想我了没？']],
+    box:'正好装下我们捡到的那块陨石。下回靠岸，一起把它带回家。',
+    chat:[
+      ['今天的航行报告只有一句，晚安。','观测窗给我留着吗？'],
+      ['私人频道测试。听见的话就回我一句。','收到，陆指挥。','想你了。','太正式了，再给你一次机会。或者我先来，我想你了。','等一下，我要把这段设成返航提示音。'],
+      ['休眠舱外面有流星雨，许个愿吗？','希望你早点回来。','你先告诉我你的愿望。','打开舱门。三、二、一。愿望已送达。','回来的第一眼就能看见你。现在看来，挺灵的。']
+    ]
+  }
+};
+
+function readSignals(stored = {}) {
+  const data={sound:stored?.sound===true, people:{},history:[]};
+  for(const {id} of worlds){
+    const record=stored?.people?.[id] || {};
+    const number=v=>Number.isSafeInteger(v) && v>=0 ? v : 0;
+    data.people[id]={touched:number(record.touched),topics:number(record.topics),claimed:record.claimed===true,
+      bonus:record.bonus===true, shown:record.shown===true, end:[0,1].includes(record.end)?record.end:null,
+      keepsakes:number(record.keepsakes)};
+  }
+  if(Array.isArray(stored?.history)){
+    data.history=stored.history.filter(r=>r && Object.prototype.hasOwnProperty.call(poolTypes,r.pool) && ['SSR','SR','R','N'].includes(r.rank) &&
+      (r.rank==='SSR' ? worlds.some(w=>w.id===r.key && (!poolTypes[r.pool].man || w.id===r.pool)) :
+      r.rank==='SR' ? r.key===r.pool && Object.prototype.hasOwnProperty.call(signals,r.key) : items.some(item=>item.title===r.key && item.rarity===r.rank)))
+      .slice(0,60).map(({pool,rank,key})=>({pool,rank,key}));
+  }
+  return data;
+}
+function person(id=mobile.man){ return mobile.signals.people[id]; }
+function newArt(id,cls=''){return `<span class="portrait ${cls}"><img src="${art['heart-'+id]}" alt="" draggable="false"></span>`;}
+function hasSpecial(id){return !!mobile.inventory[id+'/'+id];}
+function titleFor(type,id){return poolTypes[type].man ? signals[id].title : meetings[id][poolTypes[type].field];}
+function cardPortrait(type,world){return poolTypes[type].man ? newArt(world.id) : portrait(world);}
+
+// Button and reward feedback uses the device audio context only after opt-in.
+let chime, noticeTimer, gesture, skipTap=0;
+function playTone(kind='tap') {
+  if(!mobile.signals.sound) return;
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio) return;
+    chime ||= new Audio();
+    if(chime.state==='suspended') chime.resume().catch(()=>{});
+    const notes={tap:[660],reply:[587,880],reward:[523,659,784,1046],draw:[392,587,784],rare:[523,784,880,1046,1318]}[kind];
+    notes.forEach((hz,i)=>{
+      const oscillator=chime.createOscillator(), volume=chime.createGain(), t=chime.currentTime+i*.085;
+      oscillator.frequency.value=hz; oscillator.type='sine';
+      volume.gain.setValueAtTime(.0001,t); volume.gain.exponentialRampToValueAtTime(.055,t+.012);
+      volume.gain.exponentialRampToValueAtTime(.0001,t+(kind==='tap'?.11:.6));
+      oscillator.connect(volume); volume.connect(chime.destination); oscillator.start(t); oscillator.stop(t+.66);
+    });
+  }catch{}
+}
+function notifyPlayer(message,kind='reply'){
+  live.textContent=message;
+  const tip=document.querySelector('#feedback');
+  if(!tip) return;
+  clearTimeout(noticeTimer);
+  tip.textContent=message; tip.hidden=false;
+  tip.getAnimations?.().forEach(a=>a.cancel());
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) tip.animate?.([{opacity:0,transform:'translate(-50%,-9px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:170});
+  noticeTimer=setTimeout(()=>{tip.hidden=true;},2600);
+  if(kind) playTone(kind);
+}
+function burst(event){
+  if(!event || !document.body.appendChild || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const x=event.clientX || window.innerWidth/2, y=event.clientY || window.innerHeight*.36;
+  for(let i=0;i<7;i++){
+    const bit=document.createElement('span');
+    bit.className='heart-bit'; bit.textContent=['♥','✦','✧'][i%3]; bit.style.left=x+'px'; bit.style.top=y+'px';
+    bit.style.setProperty('--dx',(i-3)*16+'px'); bit.style.setProperty('--dy',(-65-(i%3)*21)+'px');
+    document.body.appendChild(bit); setTimeout(()=>bit.remove(),850);
+  }
+}
+function bindTouch(){
+  const root=document.querySelector('#phone');
+  if(!root)return;
+  root.addEventListener('pointerdown',e=>{
+    if(e.isPrimary && e.target.closest('.character-tap,.solo-portrait,.pool-display')){
+      gesture={id:e.pointerId,x:e.clientX,y:e.clientY};
+    }
+  },{passive:true});
+  root.addEventListener('pointercancel',()=>{gesture=null;});
+  root.addEventListener('pointerup',e=>{
+    if(!gesture || gesture.id!==e.pointerId) return;
+    const dx=e.clientX-gesture.x, dy=e.clientY-gesture.y;
+    gesture=null;
+    if(Math.abs(dx)<48 || Math.abs(dx)<Math.abs(dy)*1.45)return;
+    const shift=dx<0 ? 1:-1;
+    skipTap=Date.now()+260;
+    if(page==='pool') selectPool(poolType,(poolIndex+shift+5)%5);
+    if(page==='encounter') handleMobile({dataset:{action:'switch-man',id:worlds[(worlds.indexOf(currentMan())+shift+5)%5].id}});
+    playTone();
+  });
+  modal.addEventListener('close',()=>{if(!modal.open)document.body.classList.remove('reading');});
+}
+function beforeAction(event,button){
+  if(event.detail && Date.now()<skipTap)return false;
+  const tip=document.querySelector('#feedback');
+  if(tip)tip.hidden=true;
+  const action=button.dataset.action;
+  if(!['sound','touch','draw','send-gift','reply','claim','confirm-offer','craft'].includes(action)) playTone();
+  if(button.dataset.view==='pool' && page!=='pool' && poolTypes[poolType].man) {
+    poolIndex=worlds.indexOf(currentMan());poolType=mobile.man;
+  }
+  return true;
+}
+function likeText(id,old,wasOpen,otherwise){
+  const now=bondPoints(id), inc=now-old;
+  const gain=inc ? '好感 +'+inc : now===8?'好感已满':otherwise;
+  return [gain,!wasOpen && dateAvailable(id)?'解锁约会「'+meetings[id].date+'」':now<8?'还差 '+(2-now%2)+' 点升至 Lv.'+(bondLevel(id)+1):'好感 Lv.5'].filter(Boolean).join(' · ');
+}
+function touchMan(event){
+  const {id}=currentMan(), p=person(), wasOpen=dateAvailable(id), old=bondPoints(id);
+  const rect=app.querySelector('.character-tap').getBoundingClientRect();
+  const pos=event?.clientY && rect.height ? (event.clientY-rect.top)/rect.height : .5;
+  const part=pos<.27?0:pos<.65?1:2;
+  const index=event?.clientY ? part : p.touched%3;
+  const [cue,reply]=signals[id].touch[index];
+  const line=p.lastTouch===part && p.lastIndex===index?repeatLines[id][index]:reply;
+  p.lastTouch=line===reply?part:-1;p.lastIndex=index;
+  if(p.touched++===0 && old<8) mobile.economy.extraBond[id]++;
+  moment={id,line,cue}; saveMobile();render(); burst(event);
+  notifyPlayer(old!==bondPoints(id)?likeText(id,old,wasOpen,''):cue);
+}
+function chatMarkup(world) {
+  const {id}=world,n=person().topics%3, scene=signals[id].chat[n];
+  const prompt=n ? scene[0] : meetings[id].welcome;
+  return `<div class="chat-lead">${newArt(id,'avatar')}<p>${prompt}</p></div>
+    <div class="choice-list">${(n?scene.slice(1,3):scene).map((label,i)=>`<button class="choice response" data-action="reply" data-value="${i}" data-n="${n}">${label}</button>`).join('')}</div>
+    <p class="meta-hint">${person().topics<3 && bondPoints(id)<8?'首次聊这个话题，好感 +1':'重温对话'} · 话题 ${n+1} / 3</p>`;
+}
+function replyTo(world,button){
+  const {id}=world, p=person(id),n=p.topics%3,k=Number(button.dataset.value);
+  if(![0,1].includes(k) || (button.dataset.n!==undefined && +button.dataset.n!==n)) return;
+  const old=bondPoints(id),wasOpen=dateAvailable(id);
+  const row=signals[id].chat[n];
+  const line=n?row[3+k]:meetings[id].replies[k];
+  moment={id,line,cue:'他回复了你'};
+  if(!mobile.bonds[id]?.chat) stampBond(id,'chat');
+  else if(p.topics<3 && old<8) mobile.economy.extraBond[id]++;
+  p.topics++;saveMobile();render();
+  showModal(world.name,`<div class="outgoing">${n ? row[1+k]:row[k]}</div>
+    <div class="chat-lead incoming">${newArt(id,'avatar')}<p>${line}</p></div>
+    <div class="ribbon">${likeText(id,old,wasOpen,'已重温')}</div>
+    <div class="actions"><button class="soft primary" data-action="chat">${p.topics%3===0?'重温话题':'继续聊'}</button>
+    ${dateAvailable(id)?`<button class="soft" data-action="date" data-id="${id}">去约会</button>`:'<button class="soft" data-action="gift">送礼物</button>'}
+    <button class="text-button" data-action="close">结束聊天</button></div>`,meetings[id].place+' · 来信');
+  playTone(old!==bondPoints(id)?'reward':'reply');
+}
+function giveGift(world,item,event){
+  const {id}=world,wasOpen=dateAvailable(id), old=bondPoints(id);
+  if(!finishGift(world,item)) return;
+  const cue='收下了'+supplies[item].name;
+  moment={id,line:item==='box'?signals[id].box:meetings[id].gift,cue};
+  modal.close(); render();burst(event);
+  const status=likeText(id,old,wasOpen,'已送达');
+  if(page==='pouch'){
+    showModal('礼物已送达',`<div class="chat-lead">${newArt(id,'avatar')}<p>${moment.line}</p></div><div class="ribbon">${status}</div>
+      <div class="actions"><button class="soft primary" data-view="encounter">去见${world.name}</button><button class="soft" data-action="close">继续整理</button></div>`,'道具背包 · '+world.name);
+    playTone('reward');
+  }else notifyPlayer(supplies[item].name+' −1 · '+status,'reward');
+}
+function dateEnd(id,k){
+  if(!dateAvailable(id)||![0,1].includes(k)) return;
+  const fresh=mobile.dates[id]===undefined, w=worlds.find(m=>m.id===id),m=meetings[id];
+  mobile.dates[id]=k;
+  if(fresh)mobile.cranes+=3;
+  saveMobile();render();
+  showModal(m.date,`<div class="scene-inset">${newArt(id)}<em>${m.spot}</em></div>
+    <p class="date-response">${m.ends[k]}</p>
+    <div class="ribbon">${fresh?'初次约会 · 千纸鹤 +3':'回忆已更新'} · 已收录到约会</div>
+    <div class="actions"><button class="soft primary" data-action="solo" data-id="${id}">他的专属池</button><button class="soft" data-action="date" data-id="${id}">再选一次</button></div>`,w.name+' · 约会结局');
+  playTone(fresh?'reward':'reply');
+}
+function gameIcon(name) {
+  const shapes={
+    heart:'<path d="M12 20C7 16 2 13 2 7.9 2 3 8.6 2.3 12 7c3.4-4.7 10-4 10 1 0 5-5 8-10 12Z"/><path d="M6 11h3l2-3 2 6 2-3h3"/>',
+    route:'<ellipse cx="12" cy="12" rx="12" ry="5" transform="rotate(-39 12 12)"/><circle cx="12" cy="12" r="7.5"/><path d="m18 1 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="currentColor"/>',
+    cards:'<rect x="8" y="3" width="13" height="18" rx="2" transform="rotate(9 14 12)"/><path d="M6.8 19 3 19.6.8 4.6 11 3M14.5 7.5l1 3 2.7 1.5-2.9 1.1-1.8 3.2-.9-3.3L10 11.5l3-1Z"/>',
+    memory:'<path d="M12 6Q7 2 2 4v15q5-2 10 1 5-3 10-1V4Q17 2 12 6v14M5 8l4 1M5 11l4 1M17 7v7l2-2 1 1V6"/>',
+    shop:'<path d="M3 10v10h18V10M1.5 9 5 3h14l3.5 6Q20 13 17 9q-2.5 4-5 0-2.5 4-5 0Q4 13 1.5 9ZM9 20v-6h6v6"/>',
+    bag:'<rect x="4" y="6" width="16" height="15" rx="4"/><path d="M8 6V4a4 2 0 0 1 8 0v2M4 10q8 6 16 0M11 13v2h2v-2"/>',
+    profile:'<rect x="4" y="3" width="17" height="18" rx="2"/><path d="M2 8h4m-4 8h4m3 1a4 3 0 0 1 8 0"/><circle cx="13" cy="9" r="2.6"/>',
+    sound:'<path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/>',
+    muted:'<path d="M9 17V5l11-2v12M9 9l11-2M2 2l20 20"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/>',
+    gift:'<path d="M4 10v11h16V10M2 6h20v4H2zM12 6v15M12 6C1 7 5-4 12 6c6-10 11 0 0 0Z"/>',
+    message:'<path d="M3 4h18v14H9l-5 3V18H3zM7 9h10M7 13h6"/>',
+    camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/>',
+    crane:'<path fill="currentColor" stroke="none" d="m0 5 10 7 5-11 2 10 4-4 3 2-3 1-6 9-9 1 4-4Z"/>',
+    star:'<path d="m12 1 2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6Z"/><path d="M18 1v5m-2.5-2.5h5"/>',
+    seal:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 6l10 7 10-7"/><circle cx="12" cy="13" r="2" fill="currentColor"/>',
+    ticket:'<path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Zm13 0v14M5 10h7M5 14h4"/>',
+    jade:'<circle cx="12" cy="11" r="8"/><circle cx="12" cy="11" r="3"/><path d="M12 1v5M10 19l-1 4m5-4 1 4"/>',
+    flower:'<path d="M12 7C8-5 23 4 15 9c12-3 7 11 0 5 7 10-9 10-5 1-9 8-13-7-3-5C-2 2 12-2 12 7Z"/><circle cx="12" cy="11" r="2"/>'
+  };
+  return `<svg class="game-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[name]||shapes.route}</svg>`;
+}
+
+const repeatLines={
+  stage:['再拨就乱了。要不你负责帮我梳好？','好，再来一局。这回不许笑场。','别只拉袖口，手也可以借你。'],
+  palace:['又落了一瓣？那便容臣再低些头。','原来你在等臣先开口。我也惦记着你。','今夜无须避人，慢慢走便是。'],
+  board:['我准备好去开会了。林总验收一下？','你笑了。看来我的让步还算值得。','领带正了。不过，你可以再靠近一点。'],
+  blade:['慢些，这一缕缠在你的指尖了。','若你肯陪我坐会儿，不入定也罢。','说了不走，便会在这里陪你。'],
+  fleet:['干扰持续。建议保持这个距离。','三秒太短了，再看一会儿。','这么着急找我？我就在你身边。']
+};
+function revealCard(item,type){
+  const world=worlds.find(w=>w.id===item.id);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  modal.dataset.revealing='true';
+  modal.insertAdjacentHTML('beforeend',`<button class="reveal" data-action="reveal-done" aria-label="获得 ${item.title}，轻点查看结果">${cardPortrait(type,world)}${sparks()}
+    <span class="reveal-copy"><em>SSR</em><b>${item.title}</b><span>✦　${world.name}　✦</span><small>初次相遇　·　轻点继续</small></span></button>`);
+  const reveal=modal.querySelector('.reveal');
+  reveal.focus({preventScroll:true});
+  setTimeout(()=>{if(reveal.isConnected&&modal.open)finishReveal();},2300);
+}
+function finishReveal(){
+  modal.querySelector('.reveal')?.remove();
+  modal.removeAttribute('data-revealing');
+  modal.querySelector('.close')?.focus({preventScroll:true});
+}
+
+function selectPool(type,index=poolIndex){
+  poolIndex=(index+5)%5;
+  poolType=poolTypes[type].man ? worlds[poolIndex].id : type;
+  render();
+}
+function soloType(id){
+  poolType=id; poolIndex=worlds.findIndex(w=>w.id===id); go('pool');
+}
+function soloBanner(world){
+  const {id,name}=world, s=signals[id],p=person(id);
+  return `<button class="solo-portrait" data-action="pool-preview" aria-label="查看${name}的${s.title}">
+    <span class="solo-tag"><b>SSR</b> ${name} · 专属</span>
+    <span class="solo-name"><strong>${s.title}</strong><small>“${s.quote}”</small></span>
+    <span class="solo-open">${hasSpecial(id)?'读卡片故事':'预览卡面'}</span></button>
+    <div class="cast-switch pool-switch" aria-label="切换角色专属池">
+    ${worlds.map(w=>`<button class="cast-button" data-action="choose-card" data-value="${worlds.indexOf(w)}" aria-pressed="${w.id===id}" aria-label="${w.name}专属池">
+      ${newArt(w.id,'avatar')}${!person(w.id).claimed?'<i aria-label="有免费十连"></i>':''}<span>${w.name}</span></button>`).join('')}</div>
+    <button class="token-row" data-action="token" data-id="${id}">${icon(s.charm)}<b>SR</b> ${s.token}<span>${p.keepsakes?'已收藏 ×'+p.keepsakes:'信物预览'}</span></button>`;
+}
+function classicBanner(world,pool){
+  const before=worlds[(poolIndex+4)%5], after=worlds[(poolIndex+1)%5];
+  return `<div class="pool-display" aria-label="卡面预览">
+    <button class="pool-side left" data-action="shift-card" data-value="-1" aria-label="上一张，${before.name}">${portrait(before)}</button>
+    <button class="pool-side right" data-action="shift-card" data-value="1" aria-label="下一张，${after.name}">${portrait(after)}</button>
+    <button class="feature-card" data-action="pool-preview" aria-label="${titleFor(poolType,world.id)}，查看卡面">
+      ${portrait(world)}<span class="feature-tag">${pool.rarity}</span>
+      <span class="feature-title"><strong>${titleFor(poolType,world.id)}</strong><span>${world.name}</span></span>
+    </button></div><div class="pool-dots" aria-label="切换预览卡面">${worlds.map((man,i)=>`<button data-action="choose-card" data-value="${i}" aria-label="预览${man.name}" aria-pressed="${i===poolIndex}"><span></span></button>`).join('')}</div>`;
+}
+function drawLimit(type){
+  return poolTypes[type].man && !hasSpecial(type)?10:40;
+}
+function canFree(type){return !!poolTypes[type].man && !person(type).claimed;}
+function poolMarkup(){
+  const pool=poolTypes[poolType],world=worlds[poolIndex],s=signals[world.id],count=mobile.pity[poolType],limit=drawLimit(poolType);
+  const solo=pool.man,free=canFree(poolType);
+  return `<section class="pool ${solo?'focus-pool':'classic'}" style="--pool-accent:${pool.accent};--pool-ink:${s.hue}">
+    ${solo?`<div class="pool-sky">${newArt(world.id)}</div>${sparks()}`:''}
+    <header class="topbar"><h1 tabindex="-1">心动卡池</h1>${resourcesButton()}</header>
+    ${segmentsMarkup([['solo','角色专属'],['limited','限定回响'],['standard','常驻回廊']],solo?'solo':poolType,'pool-type')}
+    ${solo?soloBanner(world):classicBanner(world,pool)}
+    <div class="pity-box"><div><span>至多 <b>${limit-count}</b> 次出 SSR</span><button class="text-button" data-action="draw-log">记录</button><button class="text-button" data-action="pool-rules">概率公示</button></div>
+    <progress value="${count}" max="${limit}" aria-label="保底进度"></progress></div>
+    <div class="draw-actions">
+      <button class="soft" data-action="draw" data-value="1">寻访一次<span>${icon('crane')} 1</span></button>
+      <button class="soft primary" data-action="draw" data-value="10">${free?'免费十连':'寻访十次'}<span>${free?'本池仅一次':icon('crane')+' 10'}</span></button>
+    </div></section>`;
+}
+function resourceMarkup(){
+  return `<p>可用 <strong>${mobile.cranes}</strong> 张千纸鹤。每位男主首次约会可得 3 张，商店里可用 200 粉钻换 1 张。</p>
+    <div class="actions">${mobile.resupply?'':'<button class="soft primary" data-action="claim">领取 30 张补给</button>'}
+    <button class="soft" data-action="exchange-crane">去兑换</button></div>
+    ${mobile.resupply?'<p class="meta-hint">一次性补给已领取</p>':''}`;
+}
+function poolRules(){
+  const type=poolTypes[poolType];
+  showModal('概率公示',`<p>${type.man?'本池仅有 '+worlds[poolIndex].name+' 的专属 SSR「'+signals[poolType].title+'」和 SR「'+signals[poolType].token+'」。基础概率为 SSR 5%、SR 20%、R 30%、N 45%。首张 SSR 最迟第 10 抽获得，此后每 40 抽保底。每人可免费十连一次，计入保底。':'SSR 基础概率 5%，五位男主等概率，预览不影响结果。其余为 R 配件 38% 与 N 配件 57%。最多 40 抽必出 SSR。'}</p>
+    <p>七个卡池分别计数。获得 SSR 后该池保底归零。十连若全为 N，最后一件升级为 R。单抽消耗 1 张千纸鹤。</p>
+    <div class="ribbon">本池累计 ${mobile.pulls[poolType]} 次 · 距保底至多 ${drawLimit(poolType)-mobile.pity[poolType]} 次</div>`,type.label);
+}
+function drawCards(count,random=Math.random){
+  const type=poolType,solo=poolTypes[type].man,free=canFree(type)&&count===10;
+  if(![1,10].includes(count)||(!free && mobile.cranes<count))return null;
+  const result=[];
+  for(let i=0;i<count;i++){
+    const pity=mobile.pity[type]+1, roll=pity>=drawLimit(type)?0:random();
+    if(roll<.05){
+      const id=solo?type:worlds[Math.floor(random()*worlds.length)].id;
+      const key=type+'/'+id;
+      const first=!mobile.inventory[key];
+      mobile.inventory[key]=(mobile.inventory[key]||0)+1;
+      result.push({id,title:titleFor(type,id),rarity:'SSR',first});
+      mobile.pity[type]=0;
+    } else {
+      if(solo && roll<.25) result.push({token:type,title:signals[type].token,rarity:'SR',first:person(type).keepsakes++===0});
+      else result.push({...items[Math.floor(random()*items.length)]});
+      mobile.pity[type]=pity;
+    }
+  }
+  if(count===10 && result.every(item=>item.rarity==='N'))result[9]={...items[0]};
+  for(const item of result){
+    if(!item.id && !item.token){
+      item.first=!mobile.accessories[item.title];
+      mobile.accessories[item.title]=(mobile.accessories[item.title]||0)+1;
+    }
+    mobile.signals.history.unshift({pool:type,rank:item.rarity,key:item.id||item.token||item.title});
+  }
+  mobile.signals.history=mobile.signals.history.slice(0,60);
+  if(free)person(type).claimed=true;
+  else mobile.cranes-=count;
+  mobile.pulls[type]+=count; saveMobile();
+  return result;
+}
+function drawLog(){
+  const recent=mobile.signals.history.filter(row=>row.pool===poolType);
+  showModal('寻访记录',`<div class="ribbon">本池累计 ${mobile.pulls[poolType]} 次 · 保底进度 ${mobile.pity[poolType]} / ${drawLimit(poolType)}</div>
+    <p class="meta-hint">从最近 60 次寻访中列出本池记录，最新的在上方。</p>
+    <ul class="ledger-list">${recent.map(({rank,key},i)=>`<li><span>第 ${mobile.pulls[poolType]-i} 次</span><b>${rank} · ${rank==='SSR'?titleFor(poolType,key):rank==='SR'?signals[key].token:key}</b></li>`).join('')||'<li>还没有本池记录</li>'}</ul>`,poolTypes[poolType].label);
+}
+function drawResult(count){
+  const free=canFree(poolType)&&count===10;
+  const result=drawCards(count);
+  if(!result)return showModal('千纸鹤不足',resourceMarkup(),'心动卡池');
+  render();
+  const rare=result.find(item=>item.id),token=result.find(item=>item.token);
+  const label=rare?'SSR · '+rare.title:token?'SR · '+token.title:count===1?'寻访结果':'十次寻访结果';
+  showModal(label,`<div class="receipt-line">${free?'免费十连 · 未消耗千纸鹤':'千纸鹤 −'+count+' · 剩余 '+mobile.cranes} · 新收藏 ${result.filter(r=>r.first).length}</div>
+    <div class="pull-grid ${count===1?'single':''}">${result.map((item,i)=>{
+      const action=item.id?`data-action="view-card" data-id="${item.id}" data-type="${poolType}"`:item.token?`data-action="token" data-id="${item.token}"`:`data-action="inspect-prop" data-id="${item.title}"`;
+      const art=item.id?cardPortrait(poolType,worlds.find(w=>w.id===item.id)):item.token?icon(signals[item.token].charm):propIcon(item.title.includes('相框')?'frame':item.title.includes('残页')?'film':'star');
+      return `<button class="pull-tile ${item.rarity.toLowerCase()}" style="--i:${i}" ${action}>${art}
+        ${item.first?'<i class="fresh">新</i>':''}<span class="pull-label"><b>${item.rarity}</b><span>${item.title}</span></span></button>`;
+    }).join('')}</div>
+    <div class="ribbon">已自动收藏 · 本池再寻访至多 ${drawLimit(poolType)-mobile.pity[poolType]} 次出 SSR</div>
+    <div class="actions">${rare?`<button class="soft primary" data-action="view-card" data-id="${rare.id}" data-type="${poolType}">${poolTypes[poolType].man?'读卡片故事':'查看角色卡'}</button>`:'<button class="soft primary" data-action="open-collection">查看卡册</button>'}
+      <button class="soft" data-action="close">返回卡池</button></div>`,poolTypes[poolType].label);
+  playTone(rare?'rare':'draw');
+  const first=result.find(r=>r.id && r.first);
+  if(first && modal.insertAdjacentHTML)revealCard(first,poolType);
+
+}
+function showToken(id){
+  const s=signals[id],count=person(id).keepsakes;
+  showModal(s.token,`<div class="charm-art">${icon(s.charm)}</div><p>${s.tokenNote}</p>
+    <div class="ribbon">${count?'已收集 ×'+count:'未收藏 · 在他的专属池中获得'}</div><div class="actions"><button class="soft primary" data-action="solo" data-id="${id}">进入专属池</button></div>`,poolTypes[id].label+' · SR 信物');
+}
+function keepsakesMarkup(){
+  const have=worlds.filter(w=>person(w.id).keepsakes);
+  return have.length?`<section class="block accessories"><h2>专属信物</h2>${have.map(w=>`<button class="token-row" data-action="token" data-id="${w.id}">${icon(signals[w.id].charm)} ${signals[w.id].token}<span>${w.name} ×${person(w.id).keepsakes}</span></button>`).join('')}</section>`:'';
+}
+function showCard(id,type,preview=false){
+  const w=worlds.find(m=>m.id===id),s=signals[id],pool=poolTypes[type],copies=mobile.inventory[type+'/'+id]||0;
+  const story=pool.man && copies;
+  const actions=story?`<p>${s.prologue}</p><p>${s.ask}</p>
+      <div class="choice-list">${s.branches.map(([line],i)=>`<button class="choice response" data-action="story-end" data-id="${id}" data-value="${i}">${line}${person(id).end===i?' · 上次选择':''}</button>`).join('')}</div>`:'';
+  showModal(titleFor(type,id),`<div class="detail-card">${cardPortrait(type,w)}</div>
+    ${story?actions:`<p>${pool.man?'“'+s.quote+'”':'“'+meetings[id].welcome+'”'}</p>`}
+    ${!copies?`<p class="meta-hint">抽到这张卡可解锁${w.name}的约会${pool.man?'、卡片故事和相遇画面':''}。</p>`:`<div class="actions">${story?equipButton(id):''}<button class="soft" data-action="date" data-id="${id}">关联约会</button></div>`}`, 'SSR · '+w.name+' · '+(copies?'已收藏 ×'+copies:pool.rarity+'预览'));
+}
+function equipButton(id){
+  return `<button class="soft primary" data-action="equip" data-id="${id}">${person(id).shown?'恢复原画':'设为相遇画面'}</button>`;
+}
+function storyEnd(id,k){
+  if(!hasSpecial(id)||![0,1].includes(k))return;
+  const s=signals[id],p=person(id),first=p.end===null;
+  p.end=k;
+  if(first)mobile.economy.inventory.box++;
+  saveMobile();playTone(first?'reward':'reply');
+  showModal(s.title,`<div class="scene-inset">${newArt(id)}<em>${s.branches[k][0]}</em></div><p class="date-response">${s.branches[k][1]}</p>
+    <div class="ribbon">${first?'首次读完 · 纪念匣 +1':'选择已保存，可在卡册重温'}</div>
+    <div class="actions">${equipButton(id)}<button class="soft" data-action="view-card" data-id="${id}" data-type="${id}">再读一遍</button></div>`,poolTypes[id].label+' · 故事结局');
+}
+function handleSpecial(button,event){
+  const {action,id,value}=button.dataset;
+  switch(action){
+    case 'reveal-done':finishReveal();break;
+    case 'sound':
+      mobile.signals.sound=!mobile.signals.sound;saveMobile();render();notifyPlayer(mobile.signals.sound?'互动音效已开启':'互动音效已关闭');break;
+    case 'touch':touchMan(event);break;
+    case 'solo':soloType(id);break;
+    case 'draw-log':drawLog();break;
+    case 'token':showToken(id);break;
+    case 'exchange-crane':storeTab='exchange';go('store');showOffer('origami');break;
+    case 'inspect-prop':
+      showModal(id,`<div class="ribbon">相片配件 · 已收藏 ×${mobile.accessories[id]}</div><div class="actions"><button class="soft primary" data-action="open-collection">查看卡册</button><button class="soft" data-action="close">返回卡池</button></div>`,'寻访收藏');break;
+    case 'story-end':storyEnd(id,Number(value));break;
+    case 'equip':
+      if(!hasSpecial(id))return;
+      person(id).shown=!person(id).shown;mobile.man=id;moment=null;saveMobile();go('encounter');
+      notifyPlayer(person(id).shown?'相遇画面已换成「'+signals[id].title+'」':'已恢复初始画面','reward');break;
+    default:handleExpansion(button);
+  }
+}
+function sparks(){
+  return '<div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+}
+
+const supplies = {
+  star: { name: '折纸星', group: 'gift', icon: 'star', text: '亲手叠好的星星。赠送后增加 1 点好感。', bond: 1 },
+  box: { name: '纪念匣', group: 'gift', icon: 'box', text: '丝绒匣子里有几样共同回忆。赠送后增加 2 点好感。', bond: 2 },
+  frame: { name: '相片框', group: 'photo', icon: 'frame', text: '体验局提供的相框，可前往纪念相册使用。' },
+  sticker: { name: '星芒贴纸', group: 'photo', icon: 'star', text: '可在纪念相册中为相片点亮星芒。' },
+  moon: { name: '月影相框', group: 'photo', icon: 'frame', text: '朝夕坊锻制的银色相框，获得后可用于纪念相片。' },
+  film: { name: '暮紫胶卷', group: 'material', icon: 'film', text: '朝夕坊材料。与蓝石英搭配，可制作月影相框。' },
+  quartz: { name: '蓝石英', group: 'material', icon: 'quartz', text: '朝夕坊材料。每份月影相框需要两块蓝石英。' }
+};
+const offers = {
+  exchange: [
+    { id: 'origami', name: '千纸鹤', detail: '用于卡池寻访', icon: 'star', count: 1, price: 200, currency: 'pink' },
+    { id: 'stars', name: '折纸星', detail: '送礼可提高角色好感', icon: 'star', item: 'star', count: 2, price: 120, currency: 'pink' },
+    { id: 'minerals', name: '蓝石英', detail: '朝夕坊相框材料', icon: 'quartz', item: 'quartz', count: 3, price: 160, currency: 'pink' }
+  ],
+  bundles: [
+    { id: 'amber', name: '琥珀幕光', detail: '相遇背景滤镜 · 暖金', icon: 'box', price: 60, currency: 'gem' },
+    { id: 'violet', name: '星紫晚宴', detail: '相遇背景滤镜 · 暮紫', icon: 'quartz', price: 160, currency: 'gem' },
+    { id: 'silver', name: '清辉月色', detail: '相遇背景滤镜 · 银蓝', icon: 'frame', price: 300, currency: 'gem' }
+  ],
+  recharge: [6, 30, 68, 128, 198, 328].map(price => ({
+    id: `recharge-${price}`, name: `${price * 10} 彩钻`, icon: 'gem', price, count: price * 10
+  }))
+};
+const catalog = Object.fromEntries(Object.values(offers).flat().map(offer => [offer.id, offer]));
+const spriteIndices = { star: 0, box: 1, frame: 2, film: 3, quartz: 4, gem: 5 };
+const biographies = {
+  stage: ['23 岁', '183 cm', '顶流演员，天生懂镜头，也敢为了认同的作品和人打破惯例。片场上最爱即兴发挥，收工后会偷偷留一把椅子。'],
+  palace: ['25 岁', '185 cm', '皇城司指挥使，习惯用一句公事公办藏起心事。若达成约定，他总会在那盏宫灯下等到最后。'],
+  board: ['28 岁', '188 cm', '裴氏财团董事局主席，惯于用契约厘清边界。遇见你后，他开始给协议留一页空白。'],
+  blade: ['约 30 岁', '186 cm', '天衡剑尊，守界盟首席剑修。许诺前很少开口，一旦开口，便会记得每一句。'],
+  fleet: ['25 岁', '190 cm', '远征舰队总指挥，有话习惯当面说。舰桥上留给你的观测位，从来只有一个。']
+};
+let storeTab = 'exchange';
+let pouchTab = 'all';
+let selectedItem = 'star';
+
+function economyState(saved) {
+  const number = (value, fallback = 0) => Number.isSafeInteger(value) && value >= 0 ? value : fallback;
+  const inventory = { star: 5, box: 1, frame: 1, sticker: 2, moon: 0, film: 6, quartz: 4 };
+  const themes = {};
+  const snapshots = {};
+  const extraBond = {};
+  const awarded = {};
+  for (const key of Object.keys(inventory)) inventory[key] = number(saved?.inventory?.[key], inventory[key]);
+  for (const offer of offers.bundles) {
+    if (saved?.themes?.[offer.id] === true) themes[offer.id] = true;
+  }
+  for (const id of Object.keys(biographies)) {
+    if (saved?.snapshots?.[id] === true) snapshots[id] = true;
+    if (saved?.awarded?.[id] === true) awarded[id] = true;
+    extraBond[id] = number(saved?.extraBond?.[id]);
+  }
+  const ledger = Array.isArray(saved?.ledger)
+    ? saved.ledger.filter(row => row && Object.prototype.hasOwnProperty.call(catalog, row.id)).slice(0, 20).map(row => ({ id: row.id }))
+    : [];
+  return { pink: number(saved?.pink, 800), gem: number(saved?.gem), inventory, themes, theme: Object.prototype.hasOwnProperty.call(themes, saved?.theme) ? saved.theme : null,
+    extraBond, snapshots, awarded, ledger };
+}
+
+function propIcon(name, className = '') {
+  const n = spriteIndices[name] ?? 0;
+  return `<span class="prop ${className}" aria-hidden="true" style="--px:${(n % 3) * 50}%;--py:${Math.floor(n / 3) * 100}%"></span>`;
+}
+
+function shortcut(view, label, glyph) {
+  return `<button class="quick" data-view="${view}" aria-label="${label}">${icon(glyph)}<span>${label}</span></button>`;
+}
+
+function expansionHeader(title, controls = '') {
+  return `<header class="topbar expansion-header"><button class="round-back" data-view="encounter" aria-label="返回相遇">‹</button><h1 tabindex="-1">${title}</h1>${controls}</header>`;
+}
+
+function segmentsMarkup(entries, active, action) {
+  return `<div class="segments">${entries.map(([id, label]) => `<button data-action="${action}" data-id="${id}" aria-pressed="${active === id}">${label}</button>`).join('')}</div>`;
+}
+
+function storeMarkup() {
+  const wallet = mobile.economy;
+  const products = offers[storeTab];
+  const recharge = storeTab === 'recharge';
+  return `<section class="expansion store">
+    ${expansionHeader('星轨商店', '<button class="round-tool" data-action="ledger" aria-label="交易记录">≡</button>')}
+    <div class="wallet-strip"><span>${propIcon('gem')} <b>${wallet.pink}</b> 粉钻</span><span>${propIcon('quartz')} <b>${wallet.gem}</b> 彩钻</span></div>
+    ${segmentsMarkup([['exchange', '兑换'], ['bundles', '礼包'], ['recharge', '充值']], storeTab, 'store-tab')}
+    <div class="store-hero" style="--shop-art:url('${art.hero}')"><div>
+      <h2>${recharge ? '模拟充值' : storeTab === 'bundles' ? '限定装饰' : '星轨兑换'}</h2>
+      <p>${recharge ? '试玩记账 · 不会发起付款' : storeTab === 'bundles' ? '用彩钻兑换相遇背景滤镜' : '用粉钻兑换寻访与互动道具'}</p>
+    </div></div>
+    <div class="sku-grid">${products.map(offer => {
+      const isTheme = storeTab === 'bundles';
+      const owned = isTheme && wallet.themes[offer.id];
+      const price = recharge ? `¥${offer.price}` : owned ? wallet.theme === offer.id ? '使用中' : '应用滤镜'
+        : `${offer.price} ${offer.currency === 'pink' ? '粉钻' : '彩钻'}`;
+      return `<button class="sku" data-action="show-offer" data-id="${offer.id}">
+        ${propIcon(offer.icon)}<strong>${offer.name}${!isTheme && !recharge ? ` ×${offer.count}` : ''}</strong>
+        ${offer.detail ? `<small>${offer.detail}</small>` : ''}<span class="sku-price">${price}</span>
+      </button>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+function showOffer(id) {
+  const offer = catalog[id];
+  if (!offer) return;
+  const wallet = mobile.economy;
+  if (!offer.currency) {
+    showModal('确认模拟充值', `<div class="offer-detail">${propIcon('gem')}<strong>${offer.name}</strong></div>
+      <p>测试面额 <b>¥${offer.price}</b>，确认后会在本机账户增加 ${offer.count} 彩钻。这里不会发起真实扣款。</p>
+      <div class="actions"><button class="soft primary" data-action="confirm-offer" data-id="${id}">确认模拟到账</button><button class="soft" data-action="close">取消</button></div>`, '星轨商店 · 充值');
+    return;
+  }
+  if (wallet.themes[id]) {
+    showModal(offer.name, `<p>${offer.detail}。应用后可在「相遇」及男主档案看到效果。</p>
+      <div class="actions"><button class="soft primary" data-action="theme" data-id="${id}">应用滤镜</button></div>`, '已购装饰');
+    return;
+  }
+  const currency = offer.currency === 'pink' ? '粉钻' : '彩钻';
+  const insufficient = wallet[offer.currency] < offer.price;
+  const replenish = insufficient && offer.currency === 'gem'
+    ? '<button class="soft" data-action="show-recharge">前往模拟充值</button>' : '';
+  showModal(offer.name, `<div class="offer-detail">${propIcon(offer.icon)}<strong>${offer.name}${offer.count ? ` ×${offer.count}` : ''}</strong></div>
+    <p>${offer.detail}。消耗 ${offer.price} ${currency}，当前持有 ${wallet[offer.currency]}。</p>
+    <div class="actions"><button class="soft primary" data-action="confirm-offer" data-id="${id}" ${insufficient ? 'disabled' : ''}>确认兑换</button>${replenish}</div>`,
+  insufficient ? `${currency}不足` : '星轨商店 · 商品详情');
+}
+
+function confirmOffer(id) {
+  const offer = catalog[id];
+  if (!offer) return false;
+  const wallet = mobile.economy;
+  if (!offer.currency) {
+    wallet.gem += offer.count;
+  } else {
+    if (wallet[offer.currency] < offer.price || wallet.themes[id]) return false;
+    wallet[offer.currency] -= offer.price;
+    if (id === 'origami') mobile.cranes += offer.count;
+    if (offer.item) wallet.inventory[offer.item] += offer.count;
+    if (offer.currency === 'gem') { wallet.themes[id] = true; wallet.theme = id; }
+  }
+  wallet.ledger = [{ id }, ...wallet.ledger].slice(0, 20);
+  saveMobile();
+  return true;
+}
+
+function purchaseReceipt(id) {
+  if (!confirmOffer(id)) return showOffer(id);
+  const offer = catalog[id];
+  playTone("reward"); modal.close();
+  render();
+  showModal(offer.currency ? '兑换完成' : '模拟充值成功',
+    `<p>${offer.currency ? `${offer.name}${offer.count?' ×'+offer.count:' · 已应用'}。消耗 ${offer.price} ${offer.currency==='pink'?'粉钻':'彩钻'}，余额 ${mobile.economy[offer.currency]}。` : `已增加 ${offer.count} 彩钻，当前余额为 ${mobile.economy.gem}。`}</p>
+    <div class="actions"><button class="soft primary" data-action="close">继续</button></div>`, '星轨商店');
+}
+
+function showLedger() {
+  const rows = mobile.economy.ledger;
+  showModal('交易记录', rows.length ? `<ul class="ledger-list">${rows.map(({ id }) => {
+    const offer = catalog[id];
+    return `<li><span>${offer.currency ? `兑换 · ${offer.name}` : `模拟充值 · ¥${offer.price}`}</span>
+      <b>${offer.currency ? `−${offer.price} ${offer.currency === 'pink' ? '粉钻' : '彩钻'}` : `+${offer.count} 彩钻`}</b></li>`;
+  }).join('')}</ul>` : '<p>还没有交易记录。</p>', '星轨商店');
+}
+
+function itemList() {
+  const base = Object.entries(supplies).map(([id, item]) => ({ ...item, id, amount: mobile.economy.inventory[id] }));
+  const fromPool = items.filter(item => mobile.accessories[item.title]).map(item => ({
+    id: `pool/${item.title}`, name: item.title, group: 'photo', amount: mobile.accessories[item.title],
+    icon: item.title.includes('相框') ? 'frame' : 'star', text: `卡池获得的 ${item.rarity} 相片配件，已同步收藏至卡册。`
+  }));
+  return [...base, ...fromPool];
+}
+
+function pouchMarkup() {
+  const visible = itemList().filter(item => pouchTab === 'all' || item.group === pouchTab);
+  const focus = visible.find(item => item.id === selectedItem) || visible[0];
+  const action = {
+    gift: `<button class="soft primary" data-action="gift" data-id="${focus.id}" ${focus.amount ? '' : 'disabled'}>送给${currentMan().name}</button>`,
+    photo: focus.id.startsWith('pool/') ? '<button class="soft primary" data-action="open-collection">查看卡册</button>'
+      : `<button class="soft primary" data-action="item-photo" data-id="${focus.id}" ${focus.amount ? '' : 'disabled'}>用于相片</button>`,
+    material: ''
+  }[focus.group];
+  return `<section class="expansion pouch">
+    ${expansionHeader('道具背包', '<button class="round-tool" data-view="store" aria-label="前往星轨商店">＋</button>')}
+    ${segmentsMarkup([['all', '全部'], ['gift', '赠礼'], ['photo', '相片'], ['material', '材料']], pouchTab, 'pouch-tab')}
+    <div class="item-feature"><div class="prop-orbit">${propIcon(focus.icon)}</div><h2>${focus.name}</h2><p>${focus.text}</p>
+      <div class="actions">${action}<button class="soft ${action ? '' : 'primary'}" data-action="workshop">去朝夕坊</button></div>
+    </div>
+    <div class="pouch-grid">${visible.map(item => `<button class="pouch-tile" data-action="item" data-id="${item.id}" aria-pressed="${item.id === focus.id}">
+      ${propIcon(item.icon)}<span class="item-number">×${item.amount}</span><strong>${item.name}</strong></button>`).join('')}</div>
+  </section>`;
+}
+
+function workshopMarkup() {
+  const stock = mobile.economy.inventory;
+  return `<div class="offer-detail">${propIcon('frame')}<strong>月影相框</strong></div>
+    <ul class="ledger-list"><li><span>暮紫胶卷</span><b>${stock.film} / 2</b></li><li><span>蓝石英</span><b>${stock.quartz} / 2</b></li></ul>
+    <p>制作后可在纪念相册使用。已持有 ${stock.moon} 件。</p>
+    <div class="actions"><button class="soft primary" data-action="craft" ${stock.film < 2 || stock.quartz < 2 ? 'disabled' : ''}>确认制作</button></div>`;
+}
+
+function craftFrame() {
+  const stock = mobile.economy.inventory;
+  if (stock.film < 2 || stock.quartz < 2) return false;
+  stock.film -= 2;
+  stock.quartz -= 2;
+  stock.moon += 1;
+  saveMobile();
+  return true;
+}
+
+function bondPoints(id) {
+  return Math.min(8, Number(Boolean(mobile.bonds[id]?.chat)) + Number(Boolean(mobile.bonds[id]?.gift)) + mobile.economy.extraBond[id]);
+}
+
+function expandedGiftMarkup(world, id) {
+  const preferred = supplies[id]?.group === 'gift' ? id : 'star';
+  return `<p>为${world.name}挑一件礼物。好感达到 Lv.2 可开启约会。</p>
+    <div class="gift-choices">${Object.entries(supplies).filter(([, item]) => item.group === 'gift').map(([key, item]) =>
+    `<button class="choice gift-choice ${key === preferred ? 'preferred' : ''}" data-action="send-gift" data-id="${key}"
+      ${!mobile.economy.inventory[key] || bondPoints(world.id) >= 8 ? 'disabled' : ''}>${propIcon(item.icon)}<span>${item.name}<small>好感 +${Math.min(8-bondPoints(world.id),item.bond)}</small></span><b>×${mobile.economy.inventory[key]}</b></button>`).join('')}</div>
+    ${!mobile.economy.inventory.star && !mobile.economy.inventory.box?'<div class="actions"><button class="soft" data-action="buy-gift">兑换折纸星</button></div>':''}
+    ${bondPoints(world.id) === 8 ? '<p>这位角色的试玩好感已满。</p>' : ''}`;
+}
+
+function finishGift(world, id) {
+  const gift = supplies[id];
+  if (!gift?.bond || mobile.economy.inventory[id] <= 0 || bondPoints(world.id) >= 8) return false;
+  const first = !mobile.bonds[world.id]?.gift;
+  mobile.economy.inventory[id] -= 1;
+  mobile.economy.extraBond[world.id] += gift.bond - Number(first);
+  stampBond(world.id, 'gift');
+  return true;
+}
+
+function castMarkup(world) {
+  return `<div class="cast-switch" aria-label="切换男主">
+    ${worlds.map(man => `<button class="cast-button" data-action="switch-man" data-id="${man.id}" aria-label="${man.name}" aria-pressed="${world.id === man.id}">
+      ${newArt(man.id, 'avatar')}<span>${man.name}</span></button>`).join('')}
+  </div>`;
+}
+
+function portraitScene(world) {
+  if(person(world.id).shown && hasSpecial(world.id)) return newArt(world.id,'encounter-full');
+  return world.id === 'stage' && art.encounter
+    ? `<img class="encounter-full" src="${art.encounter}" alt="" draggable="false">`
+    : portrait(world, 'encounter-full');
+}
+
+function profileMarkup() {
+  const world = currentMan();
+  const meeting = meetings[world.id];
+  const bio = biographies[world.id];
+  const points = bondPoints(world.id);
+  const level = bondLevel(world.id);
+  const spoken = moment?.id === world.id ? moment.line : '';
+  return `<section class="expansion profile" data-theme="${mobile.economy.theme || 'none'}">
+    <div class="profile-art encounter-art">${portraitScene(world)}</div>
+    ${expansionHeader('男主档案', '<button class="round-tool" data-action="wardrobe" aria-label="更换背景滤镜">✧</button>')}
+    <div class="profile-content">
+      <div class="profile-title"><h2 class="nameplate">${world.name}</h2><span>${world.role}</span></div>
+      <div class="bond-summary"><strong>♡ Lv.${level}</strong><progress aria-label="好感进度" value="${points}" max="8"></progress><span>${points} / 8</span></div>
+      <div class="profile-actions">
+        <button data-action="chat">${icon('message')}<span>短信</span></button>
+        <button data-action="gift">${icon('gift')}<span>送礼</span></button>
+        <button data-action="date" data-id="${world.id}">${icon('heart')}<span>约会</span></button>
+        <button data-action="snapshot">${icon('camera')}<span>留影</span></button>
+      </div>
+      ${spoken ? `<p class="profile-quote" aria-live="polite">“${spoken}”</p>` : ''}
+      <div class="bio"><p><span>${bio[0]}</span><span>${bio[1]}</span><span>${meeting.place}</span></p><p>${bio[2]}</p></div>
+      ${castMarkup(world)}
+    </div>
+  </section>`;
+}
+
+function showWardrobe() {
+  const owns = offers.bundles.filter(offer => mobile.economy.themes[offer.id]);
+  showModal('相遇滤镜', `<div class="choice-list"><button class="choice" data-action="theme" data-id="none">还原默认灯光</button>
+    ${owns.map(offer => `<button class="choice" data-action="theme" data-id="${offer.id}">${offer.name}</button>`).join('')}</div>
+    <div class="actions"><button class="soft" data-action="show-bundles">去商店看装饰</button></div>`, '男主档案');
+}
+
+function storyAward(id) {
+  const wallet = mobile.economy;
+  if (wallet.awarded[id]) return;
+  wallet.awarded[id] = true;
+  wallet.pink += 200; notifyPlayer('首次通关 · 粉钻 +200','reward');
+  saveMobile();
+}
+
+function handleExpansion(button) {
+  const { action, id } = button.dataset;
+  switch (action) {
+    case 'buy-gift':storeTab='exchange';go('store');showOffer('stars');break;
+    case 'store-tab': storeTab = id; render(); break;
+    case 'show-offer': showOffer(id); break;
+    case 'confirm-offer': purchaseReceipt(id); break;
+    case 'ledger': showLedger(); break;
+    case 'show-recharge': storeTab = 'recharge'; go('store'); break;
+    case 'show-bundles': storeTab = 'bundles'; go('store'); break;
+    case 'pouch-tab': pouchTab = id; render(); break;
+    case 'item':
+      selectedItem = id; render(); app.querySelector(`[data-action="item"][data-id="${id}"]`)?.focus({ preventScroll: true }); break;
+    case 'workshop': showModal('朝夕坊', workshopMarkup(), '道具合成'); break;
+    case 'craft':
+      if (craftFrame()) {
+        playTone('reward');
+        pouchTab = 'photo'; selectedItem = 'moon'; render();
+        showModal('制作完成', '<p>月影相框 +1，已放入背包。暮紫胶卷和蓝石英各消耗 2 份。</p><div class="actions"><button class="soft primary" data-action="item-photo" data-id="moon">用于相片</button></div>', '朝夕坊');
+      }
+      break;
+    case 'item-photo':
+      if (id === 'moon' && mobile.economy.inventory.moon) album.frame = 3;
+      if (id === 'frame') album.frame = 0;
+      if (id === 'sticker') album.sticker = 1;
+      memoryTab = 'photos'; go('album'); break;
+    case 'wardrobe': showWardrobe(); break;
+    case 'theme':
+      if (id === 'none' || mobile.economy.themes[id]) {
+        mobile.economy.theme = id === 'none' ? null : id;
+        saveMobile(); go('profile'); notifyPlayer(id==='none'?'已恢复默认灯光':'已应用「'+catalog[id].name+'」');
+      }
+      break;
+    case 'snapshot':
+      showModal('留下一张相片', `<p>把与${currentMan().name}相遇的画面收藏到纪念相册。</p>
+        <div class="actions"><button class="soft primary" data-action="save-snapshot">收藏相片</button></div>`,
+      meetings[currentMan().id].place);
+      break;
+    case 'save-snapshot': {
+      const world = currentMan();
+      mobile.economy.snapshots[world.id] = true;
+      saveMobile(); album.id = world.id; memoryTab = 'photos'; go('album'); notifyPlayer(world.name+'的相片已加入纪念相册','reward');
+      break;
+    }
+  }
+}
+
+const meetings = {
+  stage: {
+    place: '片场休息室', welcome: '戏都收工了，来陪我坐一会儿？',
+    replies: ['本来有点累。你一来，我就想再加一场。', '留了两张空椅子。你坐哪张，我就坐另一张。'],
+    gift: '这颗星我收走了。下次拍夜戏，就把它放在监视器旁边。',
+    date: '最后一排', spot: '深夜放映厅',
+    scene: '他关了放映厅最后一盏灯，带你坐到最后一排。银幕上是那场你们一镜到底的试镜。',
+    choices: ['我最喜欢我们即兴的那一段', '下次换我给你挑剧本'],
+    ends: ['顾闻洲没有看银幕，只偏头看着你：“我也是。那段只有我们知道下一句该怎么接。”', '“成交。”他把电影票背面翻过来，让你写下下一部戏的名字。'],
+    feature: '散场之后', regular: '镜头之外'
+  },
+  palace: {
+    place: '皇城司偏廊', welcome: '瓦上有雨。不急着走的话，我陪你再站一会儿。',
+    replies: ['雨再大些也无妨。等你想走了，臣送你走。', '偏廊那盏灯还亮着。我曾答应过你，会等。'],
+    gift: '臣会把它收进贴身的匣子里。外头若问，便说是私人物件。',
+    date: '伞下旧路', spot: '宫门长巷',
+    scene: '雨停之前，谢停云把伞撑偏了半边。湿透的是他的衣袖，你这一侧却干干净净。',
+    choices: ['把伞往他那边挪一点', '留在廊下等雨小些'],
+    ends: ['他看了一眼靠近的伞柄，握住更低的位置：“这样既能挡住你，也能挡住臣。”', '他收了伞，陪你坐到灯下。门外的雨声把你们说的话都藏了起来。'],
+    feature: '雨过宫墙', regular: '灯影归人'
+  },
+  board: {
+    place: '顶层会客室', welcome: '最后一份文件签好了。接下来这段时间归你。',
+    replies: ['这一轮谈判很漂亮。我说的是你的那一部分。', '原本只打算喝一杯咖啡。现在可以改成两杯。'],
+    gift: '我会把它放在签字笔旁边。每次落笔，就当你也在场。',
+    date: '空白条款', spot: '城市露台',
+    scene: '裴时衍在露台上递给你一页空白协议。所有空白处都由你落笔，他先签了自己的名字。',
+    choices: ['写下每周都留一个晚上', '把协议折成两张电影票'],
+    ends: ['他翻开日历把那一晚圈起来：“你定时间，地点我们轮流选。”', '他接住其中一张票，认真问你：“请问我的座位在你旁边吗？”'],
+    feature: '第二份协议', regular: '夜色签章'
+  },
+  blade: {
+    place: '天衡山听雪台', welcome: '山风渐静。若你愿意，今晚可以多留片刻。',
+    replies: ['剑也该收起来了。你想谈什么，我听着。', '我等过很多次日出。这一次，想与你一起。'],
+    gift: '谢无妄把纸星放在剑穗旁：“你送的东西，我都认得。”',
+    date: '半刻日出', spot: '天衡山巅',
+    scene: '云海尚未亮。谢无妄留出的那块石面带着余温，你坐下时，他放轻了握剑的手。',
+    choices: ['问他等过多少次日出', '把自己的披风分给他一半'],
+    ends: ['“记不得了。”他望着泛白的云边，“今日这一次，我会记得。”', '他没有动，只把披风的一角在你膝上压好。两个人都等到了光。'],
+    feature: '听雪无声', regular: '霜月同行'
+  },
+  fleet: {
+    place: '联合舰桥', welcome: '通讯频道清空了。现在只听得到你的声音。',
+    replies: ['我的报告写完了。接下来想听你这份，哪怕只有一句晚安。', '留了一个观测位给你。你指哪颗星，我就把镜头转过去。'],
+    gift: '陆沉星把纸星夹进航行日志：“这次的回程坐标，记上了。”',
+    date: '偏航半度', spot: '舰桥观星窗',
+    scene: '航班已经进入巡航。陆沉星拉开观测窗的隔板，让你挑下一颗要看的恒星。',
+    choices: ['挑一颗两个人都没见过的星', '把今天的坐标发给他'],
+    ends: ['他把望远镜推给你：“先发现的人命名。以后我每次经过，都念给你听。”', '私人频道响了一声。他随后才出声：“收到。我的坐标也发你了。”'],
+    feature: '星海回音', regular: '私人频段'
+  }
+};
+
+const tabs = [
+  ['encounter', 'heart', '相遇'],
+  ['hub', 'route', '人生'],
+  ['pool', 'cards', '卡池'],
+  ['album', 'memory', '回忆'],
+  ['store', 'shop', '商店']
+];
+const poolTypes = {
+  ...Object.fromEntries(worlds.map(({id,name})=>[id,{man:true,label:name+'专属',rarity:'专属',accent:signals[id].color}])),
+  limited: { label: '限定回响', field: 'feature', rarity: '限定', accent: '#dfb28b' },
+  standard: { label: '常驻回廊', field: 'regular', rarity: '常驻', accent: '#aeadd9' }
+};
+const items = [
+  { title: '暮色星贴', rarity: 'R', mark: '✦' }, { title: '银箔相框', rarity: 'R', mark: '□' },
+  { title: '光斑贴纸', rarity: 'N', mark: '✧' }, { title: '星轨残页', rarity: 'N', mark: '◇' },
+  { title: '暖色相框', rarity: 'N', mark: '□' }
+];
+
+let mobile = readMobile();
+let poolType = mobile.man;
+let poolIndex = worlds.indexOf(currentMan());
+let memoryTab = 'dates';
+let moment = null;
+
+function icon(name) { return gameIcon(name); }
+
+function readMobile() {
+  const defaults = { man: 'stage', signals:readSignals(), cranes: 12, resupply: false, bonds: {}, dates: {}, inventory: {}, accessories: {}, economy: economyState(), pity: Object.fromEntries(Object.keys(poolTypes).map(k=>[k,0])), pulls: Object.fromEntries(Object.keys(poolTypes).map(k=>[k,0])) };
+  try {
+    const stored = JSON.parse(localStorage.getItem('infinite-heart-mobile-v1') || 'null');
+    if (!stored || typeof stored !== 'object') return defaults;
+    const positive = (value, fallback = 0) => Number.isSafeInteger(value) && value >= 0 ? value : fallback;
+    if (worlds.some(world => world.id === stored.man)) defaults.man = stored.man;
+    defaults.cranes = positive(stored.cranes, 12);
+    defaults.resupply = stored.resupply === true;
+    defaults.economy = economyState(stored.economy);
+    defaults.signals=readSignals(stored.signals);
+    for (const type of Object.keys(poolTypes)) {
+      defaults.pity[type] = Math.min(39, positive(stored.pity?.[type]));
+      defaults.pulls[type] = positive(stored.pulls?.[type]);
+      for (const world of worlds) {
+        if(poolTypes[type].man && type!==world.id) continue;
+        const key = `${type}/${world.id}`;
+        const count = positive(stored.inventory?.[key]);
+        if (count) defaults.inventory[key] = count;
+      }
+    }
+    for (const item of items) {
+      const count = positive(stored.accessories?.[item.title]);
+      if (count) defaults.accessories[item.title] = count;
+    }
+    for (const world of worlds) {
+      const record = stored.bonds?.[world.id];
+      if(record?.chat && !stored.signals) defaults.signals.people[world.id].topics=1;
+      if (record) defaults.bonds[world.id] = { chat: record.chat === true, gift: record.gift === true };
+      const date = stored.dates?.[world.id];
+      if (date === 0 || date === 1) defaults.dates[world.id] = date;
+    }
+  } catch {
+    // Private browsing can still use session memory.
+  }
+  return defaults;
+}
+
+function saveMobile() {
+  try { localStorage.setItem('infinite-heart-mobile-v1', JSON.stringify(mobile)); } catch {}
+}
+
+function currentMan() {
+  return worlds.find(world => world.id === mobile.man);
+}
+
+function bondLevel(id) {
+  return Math.min(5, 1 + Math.floor(bondPoints(id) / 2));
+}
+
+function dateAvailable(id) {
+  return hasSpecial(id) || bondLevel(id) >= 2 || Boolean(mobile.inventory[`limited/${id}`] || mobile.inventory[`standard/${id}`]);
+}
+
+function stampBond(id, action) {
+  mobile.bonds[id] ||= { chat: false, gift: false };
+  mobile.bonds[id][action] = true;
+  saveMobile();
+}
+
+function navMarkup() {
+  const active = ['scene', 'archive'].includes(page) ? 'hub' : ['profile', 'pouch'].includes(page) ? 'encounter' : page;
+  return tabs.map(([view, glyph, label]) => `<button type="button" data-view="${view}" ${active === view ? 'aria-current="page"' : ''}>
+    <span class="nav-icon">${icon(glyph)}</span><span>${label}</span>
+  </button>`).join('');
+}
+
+function resourcesButton() {
+  return `<button type="button" class="crane-balance" data-action="resources">${icon('crane')}<b>${mobile.cranes}</b> 千纸鹤</button>`;
+}
+
+function portrait(world, className = '', alt = '') {
+  return `<span class="portrait ${className}">${artwork(world.id, alt)}</span>`;
+}
+
+function encounterMarkup() {
+  const world = currentMan();
+  const meeting = meetings[world.id];
+  const chosen=person().shown && hasSpecial(world.id);
+  const spoken = moment?.id === world.id ? moment.line : chosen ? signals[world.id].quote : meeting.welcome;
+  return `<section class="encounter" data-theme="${mobile.economy.theme || 'none'}" style="--character:${world.color}">
+    <div class="encounter-art">${portraitScene(world)}</div>
+    ${sparks()}<div class="topbar"><h1 tabindex="-1" class="wordmark"><span aria-hidden="true">✦</span> 无限心动</h1><button class="sound-control" data-action="sound" aria-label="互动音效" aria-pressed="${mobile.signals.sound}">${icon(mobile.signals.sound?'sound':'muted')}</button>${resourcesButton()}</div>
+    <button type="button" class="character-tap" data-action="touch" aria-label="轻触${world.name}互动"><span class="tap-label">${icon('heart')}${moment?.cue || (person().touched?'轻触互动':'轻触他，看看反应')}</span></button>
+    <button class="spotlight" data-action="solo" data-id="${world.id}">${icon('cards')}<span>${canFree(world.id)?'免费十连':'专属卡池'}</span></button>
+    <div class="quick-actions" aria-label="快捷入口">
+      ${shortcut('profile', '档案', 'profile')}${shortcut('pouch', '背包', 'bag')}
+      <button class="quick" data-action="show-recharge" aria-label="模拟充值">${icon('star')}<span>充值</span></button>
+    </div>
+    <div class="encounter-content">
+      <div class="identity-strip"><span>${world.world} · ${meeting.place}</span><span>好感 Lv.${bondLevel(world.id)} · ${bondPoints(world.id)}/8</span></div>
+      <h2 class="nameplate">${world.name}<span aria-hidden="true">✧</span></h2>
+      <p class="encounter-line" aria-live="polite">“${spoken}”</p>
+      <div class="encounter-actions">
+        <button class="soft primary" data-action="chat">聊几句</button>
+        <button class="soft" data-action="gift">送礼物</button>
+        <button class="soft" data-action="date" data-id="${world.id}">${dateAvailable(world.id)?"去约会":"约会条件"}</button>
+      </div>
+      ${castMarkup(world)}
+    </div>
+  </section>`;
+}
+
+function hubMarkup() {
+  return `<section class="life">
+    <div class="life-cover" style="background-image:url('${art.hero}')">
+      <header class="topbar"><h1 tabindex="-1">人生航线</h1><button class="crane-balance" data-view="archive">${icon('star')}${fragmentCount()} / 5</button></header>
+      <button class="soft guide-call" data-action="guide">呼叫小白</button>
+    </div>
+    <div class="life-list" aria-label="人生章节">
+      ${worlds.map(world => {
+        const unlocked = isUnlocked(world.id);
+        const route = state(world.id);
+        const label = !unlocked ? '未解锁' : route?.best || (route?.step ? '继续' : '开启');
+        return `<button class="life-entry" data-action="world" data-id="${world.id}" data-locked="${!unlocked}">
+          ${portrait(world, 'landscape')}<span class="life-label"><strong>${world.world}</strong><small>${world.chapter}</small></span>
+          <span class="life-state">${label}${unlocked && !route?.best ? ' ›' : ''}</span></button>`;
+      }).join('')}
+    </div>
+  </section>`;
+}
+
+function showDate(id) {
+  const world = worlds.find(entry => entry.id === id);
+  if (!world) return;
+  const meeting = meetings[id];
+  const choice = mobile.dates[id];
+  if (!dateAvailable(id)) {
+    showModal(meeting.date, `<p>还差 ${2-bondPoints(id)} 点好感。轻触、聊新话题或送礼都能提升好感。抽到${world.name}的任意 SSR 也能开启约会。</p>
+      <div class="actions"><button class="soft primary" data-action="meet-from-date" data-id="${id}">去见${world.name}</button><button class="soft" data-action="solo" data-id="${id}">去专属池</button></div>`, `${world.name} · 约会未开启`);
+    return;
+  }
+  showModal(meeting.date, `<div class="scene-inset">${newArt(id)}<em>${choice===undefined?"首次完成 · 千纸鹤 +3":"已完成 · 可重温"}</em></div><p>${meeting.scene}</p>${choice === undefined ? '' : `<p class="date-response">${meeting.ends[choice]}</p>`}
+    <div class="choice-list">${meeting.choices.map((label, value) => `<button class="choice" data-action="date-choice" data-id="${id}" data-value="${value}">${label}</button>`).join('')}</div>`,
+  `${meeting.spot} · ${world.name}`);
+}
+
+function memoryMarkup() {
+  const names = { dates: '约会', collection: '卡册', photos: '纪念相册' };
+  let content;
+  if (memoryTab === 'photos') {
+    content = albumMarkup();
+  } else if (memoryTab === 'collection') {
+    const cards = Object.entries(mobile.inventory);
+    content = cards.length ? `<div class="collection-grid">${cards.map(([key, count]) => {
+      const [type, id] = key.split('/');
+      const world = worlds.find(man => man.id === id);
+      const title = titleFor(type,id);
+      return `<button class="collection-card" data-action="view-card" data-id="${id}" data-type="${type}">
+        ${cardPortrait(type,world)}<span><strong>${title}</strong><small>${world.name} · ×${count}</small></span></button>`;
+    }).join('')}</div>` : '<div class="empty-memory"><p>卡册还没有角色卡。</p><button class="soft primary" data-view="pool">前往卡池</button></div>';
+    content = `<div class="book-label">角色卡 · ${cards.length} / 15 <span>专属信物 · ${worlds.filter(w=>person(w.id).keepsakes).length} / 5</span></div>`+content+keepsakesMarkup();
+    const accessories = Object.entries(mobile.accessories);
+    if (accessories.length) {
+      content += `<section class="accessories block"><h2>相片配件</h2><ul>${accessories.map(([name, count]) => `<li><span>${name}</span><b>×${count}</b></li>`).join('')}</ul></section>`;
+    }
+  } else {
+    content = `<div class="date-list">${worlds.map(world => {
+      const meeting = meetings[world.id];
+      const completed = mobile.dates[world.id] !== undefined;
+      return `<button class="date-entry" data-action="date" data-id="${world.id}">
+        ${portrait(world, 'landscape')}<span><strong>${meeting.date}</strong><small>${world.name} · ${meeting.spot}</small></span>
+        <span class="date-status">${completed ? '重温' : dateAvailable(world.id) ? '可约会' : '待解锁'}</span></button>`;
+    }).join('')}</div>`;
+  }
+  return `<section class="memory"><header class="topbar"><h1 tabindex="-1">回忆</h1><button class="crane-balance" data-view="archive">${icon('star')} 零号档案</button></header>
+    <div class="segments" aria-label="回忆分类">${Object.entries(names).map(([value, label]) =>
+      `<button data-action="memory-tab" data-id="${value}" aria-pressed="${memoryTab === value}">${label}</button>`).join('')}</div>${content}</section>`;
+}
+
+function handleMobile(button,event) {
+  const { action, id, type, value } = button.dataset;
+  const world = currentMan();
+  const meeting = meetings[world.id];
+  switch (action) {
+    case 'switch-man':
+    case 'meet-from-date':
+      mobile.man = id; moment = null; saveMobile(); go(action === 'switch-man' && page === 'profile' ? 'profile' : 'encounter');
+      if (action === 'switch-man') app.querySelector(`.cast-button[data-id="${id}"]`)?.focus({ preventScroll: true });
+      break;
+    case 'chat': showModal(world.name, chatMarkup(world), meeting.place); break;
+    case 'reply': replyTo(world,button); break;
+    case 'gift': showModal('挑一件礼物', expandedGiftMarkup(world, id), world.name); break;
+    case 'send-gift': giveGift(world,id||'star',event); break;
+    case 'date': showDate(id); break;
+    case 'date-choice': dateEnd(id,Number(value)); break;
+    case 'resources': showModal('千纸鹤', resourceMarkup(), '试玩补给'); break;
+    case 'claim':
+      if (mobile.resupply) return; mobile.cranes += 30; mobile.resupply = true; saveMobile();
+      modal.close(); render(); notifyPlayer('千纸鹤 +30 · 现有 '+mobile.cranes+' 张','reward'); break;
+    case 'pool-type': selectPool(id==='solo'?worlds[poolIndex].id:id); break;
+    case 'shift-card': selectPool(poolType,poolIndex+Number(value)); break;
+    case 'choose-card': selectPool(poolType,Number(value)); break;
+    case 'pool-preview': showCard(worlds[poolIndex].id, poolType, true); break;
+    case 'pool-rules': poolRules(); break;
+    case 'draw': drawResult(Number(value)); break;
+    case 'open-collection': memoryTab = 'collection'; go('album'); break;
+    case 'memory-tab': memoryTab = id; go('album'); break;
+    case 'view-card': showCard(id, type); break;
+    default: handleSpecial(button,event);
+  }
+}
+
+const app = document.querySelector('#app');
+const modal = document.querySelector('#modal');
+const live = document.querySelector('#announcement');
+const progressKey = 'infinite-heart-demo-v1';
+const gradeOrder = ['C', 'B', 'A', 'S', 'SS', 'SSS'];
+const choiceSizes = [3, 3, 2];
+const choiceSteps = { 1: 0, 3: 1, 5: 2 };
+const viewNames = ['encounter', 'hub', 'pool', 'archive', 'album', 'store', 'pouch', 'profile'];
+const portraitCache = new Map();
+const frames = [
+  { label: '体验局鎏金', stroke: '#f2cc91', inner: '#af895c', ink: '#1b1320' },
+  { label: '暮紫星轨', stroke: '#dbc7ff', inner: '#a281d5', ink: '#241931' },
+  { label: '银蓝月影', stroke: '#d9edfc', inner: '#9cbfda', ink: '#142132' },
+  { label: '月影相框', stroke: '#ecdafc', inner: '#b3a4cd', ink: '#261e33' }
+];
+const stickers = ['不添加', '星芒', '封存印记'];
+
+if (typeof modal.showModal !== 'function') {
+  modal.classList.add('simple-modal');
+  modal.showModal = () => { modal.setAttribute('open',''); modal.open=true; };
+  modal.close = () => { modal.removeAttribute('open');modal.open=false;document.body.classList.remove('reading'); };
+}
+let progress = loadProgress();
+let page = 'encounter';
+let activeId = null;
+let album = { id: null, frame: 0, sticker: 0 };
+let paintVersion = 0;
+
+function loadProgress() {
+  const fresh = { routes: {}, last: null };
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(progressKey) || 'null');
+  } catch {
+    return fresh;
+  }
+  if (!saved || typeof saved.routes !== 'object' || !saved.routes) return fresh;
+
+  for (const world of worlds) {
+    const route = saved.routes[world.id];
+    if (!route || typeof route !== 'object') continue;
+    const validChoices = Array.isArray(route.choices) && route.choices.length <= 3
+      && route.choices.every((choice, i) => Number.isInteger(choice) && choice >= 0 && choice < choiceSizes[i]);
+    const counts = [0, 0, 1, 1, 2, 2, 3, 3];
+    const validStep = Number.isInteger(route.step) && counts[route.step] === route.choices?.length;
+    const best = gradeOrder.includes(route.best) ? route.best : null;
+    fresh.routes[world.id] = {
+      step: validChoices && validStep ? route.step : 0,
+      choices: validChoices && validStep ? route.choices : [],
+      best,
+      noticed: best === 'SSS' || Boolean(route.noticed && best)
+    };
+  }
+  fresh.last = worlds.some(world => world.id === saved.last) ? saved.last : null;
+  return fresh;
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(progressKey, JSON.stringify(progress));
+  } catch {
+    // The current playthrough can continue with in-memory progress.
+  }
+}
+
+function state(id) {
+  return progress.routes[id];
+}
+
+function fragmentCount() {
+  return worlds.filter(world => state(world.id)?.best === 'SSS').length;
+}
+
+function isUnlocked(id) {
+  const i = worlds.findIndex(world => world.id === id);
+  if (i < 2) return i >= 0;
+  if (i === 2) return Boolean(state('stage')?.best && state('palace')?.best);
+  return Boolean(state(worlds[i - 1].id)?.best);
+}
+
+function artwork(id, alt = '') {
+  const sheet = id === 'stage' || id === 'palace';
+  return `<img ${sheet ? `class="sheet ${id}"` : ''} src="${art[sheet ? 'double' : id]}" alt="${alt}" draggable="false">`;
+}
+
+function render() {
+  document.querySelector('.dock').innerHTML = navMarkup();
+  app.dataset.page = page;
+  const views = { encounter: encounterMarkup, hub: hubMarkup, scene: sceneMarkup,
+    archive: archiveMarkup, album: memoryMarkup, pool: poolMarkup, store: storeMarkup, pouch: pouchMarkup, profile: profileMarkup };
+  app.innerHTML = views[page]();
+  if (page === 'album' && app.querySelector('canvas')) paintPhoto();
+}
+
+function go(view) {
+  if (!viewNames.includes(view)) return;
+  if (modal.open) modal.close();
+  page = view;
+  render();
+  window.scrollTo(0, 0);
+  app.querySelector('h1').focus({ preventScroll: true });
+}
+
+function openWorld(id, replay = false) {
+  const world = worlds.find(item => item.id === id);
+  if (!world) return;
+  if (!isUnlocked(id)) {
+    const i = worlds.indexOf(world);
+    const requirement = i === 2 ? '完成娱乐圈与宫斗的试玩后开放。' : `完成「${worlds[i - 1].world}」的试玩后开放。`;
+    showModal(world.world, `<div class="locked-summary">
+      ${artwork(id, world.name)}
+      <div><p><strong>${world.name}</strong> · ${world.role}</p><p>${requirement}</p></div>
+      </div>`, '人生体验卡 · 尚未开放');
+    return;
+  }
+  if (!state(id)) {
+    progress.routes[id] = { step: 0, choices: [], best: null, noticed: false };
+  }
+  if (replay) Object.assign(state(id), { step: 0, choices: [] });
+  progress.last = id;
+  activeId = id;
+  page = 'scene';
+  saveProgress();
+  render();
+  window.scrollTo(0, 0);
+  app.querySelector('h1').focus({ preventScroll: true });
+}
+
+function sceneMarkup() {
+  const world = worlds.find(item => item.id === activeId);
+  const route = state(world.id);
+  const finished = route.step === 7;
+  return `<article class="scene" style="--scene-accent:${world.color}">
+      <div class="scene-art">
+        ${artwork(world.id, world.name)}
+        <div class="scene-credit"><strong>${world.name}</strong><span>${world.role}</span></div>
+      </div>
+      <div class="scene-panel">
+        <div class="scene-topline">
+          <button class="text-button" data-view="hub">‹ 体验大厅</button>
+          <span class="progress-dots" aria-label="剧情进度 ${route.step + 1} / 8">
+          ${Array.from({ length: 8 }, (_, i) => `<i class="${i <= route.step ? 'filled' : ''}" aria-hidden="true"></i>`).join('')}
+          </span>
+        </div>
+        <p class="eyebrow">${finished ? `${world.world} · 体验结算` : world.location}</p>
+        <h1 tabindex="-1">${world.chapter}</h1>
+        <p class="scene-objective">${finished ? '林知遥 · 体验记录已归档' : world.objective}</p>
+        <div class="scene-divider" aria-hidden="true"></div>
+        <div class="entering" id="scene-beat" tabindex="-1">
+          ${finished ? resultMarkup(world, route) : beatMarkup(world, route)}
+        </div>
+      </div>
+    </article>`;
+}
+
+function sceneBeat(world, route) {
+  switch (route.step) {
+    case 0: return { line: world.opening[0] };
+    case 1: return { line: world.opening[1], options: world.moves.map(move => move[0]) };
+    case 2: return { line: ['林知遥', world.moves[route.choices[0]][1]] };
+    case 3: return { line: world.pivot, options: [...world.alliances.map(move => move[0]), '暂停行动，先把线索带走'] };
+    case 4: return { line: ['林知遥', world.alliances[route.choices[1]]?.[1] || '我把手上的线索收好，请他帮我留出退路。我们约定，等准备充分再回来。'] };
+    case 5: return { line: ['林知遥', world.signal], options: ['记下这个动作', '把注意力放回眼前的事'] };
+    case 6: return { line: ['林知遥', evaluate(route.choices).grade === 'C' ? '眼下还无法改变局势。我先带着线索离开，至少下一次知道该从哪里找起。' : world.closings[evaluate(route.choices).ending]] };
+  }
+}
+
+function beatMarkup(world, route) {
+  const beat = sceneBeat(world, route);
+  const [speaker, line] = beat.line;
+  const controls = beat.options
+    ? `<div class="choice-list" aria-label="选择行动">${beat.options.map((option, i) => `
+        <button class="choice" data-action="choose" data-choice="${i}"><span class="diamond" aria-hidden="true">◇</span>${option}</button>`).join('')}</div>`
+    : `<div class="actions align-right"><button class="btn primary" data-action="advance">${route.step === 6 ? '查看结算' : '继续'} <span aria-hidden="true">›</span></button></div>`;
+  return `<p class="speaker">${speaker}</p><p class="line">${line}</p>${controls}`;
+}
+
+function resultMarkup(world, route) {
+  const outcome = evaluate(route.choices);
+  const currentRank = gradeOrder.indexOf(outcome.grade);
+  const bestRank = gradeOrder.indexOf(route.best);
+  const following = worlds.find(item => item.id !== world.id && isUnlocked(item.id) && !state(item.id)?.best);
+  return `<div class="result-grade"><strong>${outcome.grade}</strong>
+      <span>${outcome.grade === 'SSS' ? '已获得灵魂锚点' : currentRank < bestRank ? `历史最佳 ${route.best}` : '本次体验评级'}<br>已收藏「${world.photo}」</span>
+      </div>
+      <ul class="checks">${traits.map(([name, hint], i) => `<li><span class="${outcome.conditions[i] ? 'checked' : ''}" aria-hidden="true">${outcome.conditions[i] ? '✦' : '◇'}</span>
+        <span><b>${name}</b> · ${outcome.conditions[i] ? '已达成' : hint}</span></li>`).join('')}</ul>
+      <div class="actions">
+        ${following
+          ? `<button class="btn primary" data-action="world" data-id="${following.id}">进入${following.world} ⟶</button>`
+          : '<button class="btn primary" data-view="archive">查看零号档案 ⟶</button>'}
+        <button class="btn" data-action="replay">重玩本段</button>
+        <button class="btn" data-view="album" data-photo="${world.id}">纪念相册</button>
+      </div>`;
+}
+
+function advance(choice) {
+  if (page !== 'scene') return;
+  const route = state(activeId);
+  if (route.step >= 7) return;
+  const choiceIndex = choiceSteps[route.step];
+  if (choiceIndex !== undefined) {
+    if (!Number.isInteger(choice) || choice < 0 || choice >= choiceSizes[choiceIndex]) return;
+    route.choices[choiceIndex] = choice;
+  } else if (choice !== undefined) {
+    return;
+  }
+  route.step += 1;
+  if (route.step === 7) {
+    if (!route.best) storyAward(activeId);
+    const { grade } = evaluate(route.choices);
+    if (gradeOrder.indexOf(grade) > gradeOrder.indexOf(route.best)) route.best = grade;
+    route.noticed ||= route.choices[2] === 0;
+  }
+  saveProgress();
+  render();
+  const beat = document.querySelector('#scene-beat');
+  beat.focus({ preventScroll: true });
+  if (beat.getBoundingClientRect().top > window.innerHeight - 145) {
+    beat.scrollIntoView({ block: 'start' });
+  }
+}
+
+function archiveMarkup() {
+  const count = fragmentCount();
+  const signals = worlds.filter(world => state(world.id)?.noticed).length;
+  return `<div class="subpage entering">
+      <div class="subpage-title"><p class="eyebrow">时空人生体验局 · 封存记录</p><h1 tabindex="-1">零号档案</h1>
+      <p>每段体验达到 SSS，可回收一枚灵魂锚点碎片。</p></div>
+      <section class="block">
+        <div class="archive-status"><h2>${count === 5 ? '零号档案 · 已解封' : '灵魂锚点'} </h2>
+        <span class="anchor-track" aria-label="已回收 ${count} / 5">${worlds.map(world =>
+          `<span class="${state(world.id)?.best === 'SSS' ? 'lit' : ''}" title="${world.world}">${state(world.id)?.best === 'SSS' ? '✦' : '◇'}</span>`).join('')}${count} / 5</span></div>
+        <p class="subtle">${count === 5
+          ? '来自五条世界线的信号，在同一时刻越过了观测阈值。零号档案第一次回应了我。'
+          : '个人档案仍处于封存状态。继续体验，或重玩已经归档的世界。'}</p>
+        <ul class="archive-lines">${worlds.map(world => {
+          const route = state(world.id);
+          return `<li><strong>${world.world}</strong><span>${route?.best ? `最佳评级 ${route.best} · ${route.noticed ? '已记录相似手势' : '手势记录待补充'}` : '<span class="unseen">待记录</span>'}</span></li>`;
+        }).join('')}</ul>
+      </section>
+      <section class="block"><h2>林知遥的观测笔记</h2><p class="subtle">${signals > 1
+        ? '拇指沿食指侧轻蹭两次。明明是不同的人，为什么连停顿都一样？'
+        : signals === 1
+          ? '拇指沿食指侧轻蹭两次。这个动作很轻，我却总觉得在哪里见过。'
+          : '体验结束后，记下让你觉得似曾相识的细节。'}</p></section>
+      <button class="text-button" data-view="hub">‹ 返回体验大厅</button>
+    </div>`;
+}
+
+function albumMarkup() {
+  const collected = worlds.filter(world => state(world.id)?.best || mobile.economy.snapshots[world.id]);
+  const header = `<div class="subpage-title"><p class="eyebrow">时空人生体验局 · 回忆收藏</p><h1 tabindex="-1">纪念相册</h1>
+      <p>从男主档案留影，或完成人生章节，即可收藏相片。</p></div>`;
+  if (!collected.length) {
+    return `<div class="subpage entering">${header}<section class="block"><h2>还没有收藏</h2>
+      <p class="subtle">可以先去男主档案留下一张相片。</p><button class="text-button" data-view="profile">前往男主档案</button></section></div>`;
+  }
+  if (!collected.some(world => world.id === album.id)) album.id = collected[0].id;
+  return `<div class="subpage entering">${header}<div class="album-layout">
+      <canvas class="photo-canvas" width="720" height="960" role="img" aria-label="纪念相片预览"></canvas>
+      <section class="album-controls block">
+        <label for="photo-select">纪念卡面</label>
+        <select id="photo-select" data-album="id">${collected.map(world => `<option value="${world.id}" ${world.id === album.id ? 'selected' : ''}>${world.photo} · ${world.name}</option>`).join('')}</select>
+        <label for="frame-select">相框</label>
+        <select id="frame-select" data-album="frame">${frames.map((frame, i) => (i !== 3 || mobile.economy.inventory.moon) ? `<option value="${i}" ${i === album.frame ? 'selected' : ''}>${frame.label}</option>` : '').join('')}</select>
+        <label for="sticker-select">贴纸</label>
+        <select id="sticker-select" data-album="sticker">${stickers.map((sticker, i) => `<option value="${i}" ${i === album.sticker ? 'selected' : ''}>${sticker}</option>`).join('')}</select>
+        <div class="actions"><button class="btn primary" data-action="download" disabled>保存纪念相片 ⤓</button></div>
+      </section>
+    </div></div>`;
+}
+
+function loadPortrait(id) {
+  const key = id === 'stage' || id === 'palace' ? 'double' : id;
+  if (!portraitCache.has(key)) {
+    const image = new Image();
+    image.src = art[key];
+    portraitCache.set(key, image);
+  }
+  return portraitCache.get(key);
+}
+
+async function paintPhoto() {
+  const canvas = app.querySelector('canvas');
+  const download = app.querySelector('[data-action="download"]');
+  const version = ++paintVersion;
+  download.disabled = true;
+  const world = worlds.find(item => item.id === album.id);
+  const image = loadPortrait(world.id);
+  try {
+    await image.decode();
+  } catch {
+    notifyPlayer('加载失败，请重新打开相册');
+    return;
+  }
+  if (version !== paintVersion || !canvas.isConnected) return;
+
+  const ctx = canvas.getContext('2d');
+  const { width, height } = canvas;
+  const frame = frames[album.frame];
+  const sheet = world.id === 'stage' || world.id === 'palace';
+  const originalWidth = sheet ? image.naturalWidth / 2 : image.naturalWidth;
+  const fullHeight = image.naturalHeight;
+  const panelStart = world.id === 'palace' ? originalWidth : 0;
+  const scale = Math.max(width / originalWidth, height / fullHeight);
+  const cropW = width / scale;
+  const cropH = height / scale;
+  ctx.drawImage(image, panelStart + (originalWidth - cropW) / 2, (fullHeight - cropH) * .39,
+    cropW, cropH, 0, 0, width, height);
+
+  const shade = ctx.createLinearGradient(0, height * .56, 0, height);
+  shade.addColorStop(0, 'transparent');
+  shade.addColorStop(1, frame.ink);
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, width, height);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = frame.stroke;
+  ctx.strokeRect(18, 18, width - 36, height - 36);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = frame.inner;
+  ctx.strokeRect(29, 29, width - 58, height - 58);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = frame.stroke;
+  ctx.font = '32px Georgia';
+  ctx.fillText('✦', width / 2, 37);
+  ctx.font = '600 56px "Songti SC", "SimSun", serif';
+  ctx.fillText(world.photo, width / 2, height - 120);
+  ctx.fillStyle = '#faecdf';
+  ctx.font = '27px "PingFang SC", sans-serif';
+  ctx.fillText(`无限心动  ·  ${world.name}`, width / 2, height - 67);
+
+  if (album.sticker === 1) {
+    ctx.fillStyle = frame.stroke;
+    ctx.font = '66px Georgia';
+    ctx.fillText('✧', width - 96, 130);
+    ctx.font = '32px Georgia';
+    ctx.fillText('✦', width - 138, 99);
+  }
+  if (album.sticker === 2) {
+    ctx.save();
+    ctx.translate(width - 114, 120);
+    ctx.rotate(-.12);
+    ctx.fillStyle = '#261525df';
+    ctx.fillRect(-77, -27, 154, 54);
+    ctx.strokeStyle = frame.stroke;
+    ctx.strokeRect(-74, -24, 148, 48);
+    ctx.fillStyle = frame.stroke;
+    ctx.font = '26px "PingFang SC", sans-serif';
+    ctx.fillText('回忆归档', 0, 8);
+    ctx.restore();
+  }
+  canvas.setAttribute('aria-label', `${world.photo} · ${world.name}，${frame.label}相框，贴纸${stickers[album.sticker]}`);
+  download.disabled = false;
+}
+
+function downloadPhoto() {
+  const world = worlds.find(item => item.id === album.id);
+  const canvas = app.querySelector('canvas');
+  const link = document.createElement('a');
+  link.href = canvas.toDataURL('image/png');
+  link.download = `无限心动-${world.photo}.png`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  notifyPlayer('已发起纪念相片下载');
+}
+
+function showModal(title, body, label) {
+  modal.innerHTML = `<div class="modal-body"><button class="close" data-action="close" aria-label="关闭">×</button>
+      <span class="eyebrow">${label}</span><h2 id="modal-title">${title}</h2>${body}</div>`;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop=0;
+  modal.removeAttribute('data-revealing');
+  document.body.classList?.add('reading');
+  modal.querySelector('.close')?.focus({preventScroll:true});
+}
+
+function callGuide() {
+  showModal('小白', `<p>林知遥，欢迎回来。你的个人档案暂被锁定。先选一段人生吧，我会留在这里为你整理线索。</p>
+    <div class="guide-options" aria-label="向小白提问">
+      <button class="choice" data-action="ask" data-topic="mission">我为什么要进入这些世界？</button>
+      <button class="choice" data-action="ask" data-topic="rules">怎样回收灵魂锚点？</button>
+      <button class="choice" data-action="ask" data-topic="clues">记录里已经找到了什么？</button>
+    </div>
+    <p class="guide-reply" aria-live="polite">你想先问什么？</p>`, '体验局 · AI 管家');
+}
+
+function askGuide(topic) {
+  const noticed = worlds.filter(world => state(world.id)?.noticed).length;
+  const replies = {
+    mission: '零号异常事件后，你的档案权限被锁定。每段人生都有一处命运偏移，你可以用自己的方式查清它。',
+    rules: '完成身份任务，建立双向信任，保留自己的决定权。临别前值得留意的小细节，也请你记下来。',
+    clues: noticed
+      ? `已记录 ${noticed} 段手势线索，回收 ${fragmentCount()} 枚灵魂锚点。具体记录可以在零号档案里查看。`
+      : '观测笔记还是空白。有些细节很轻，可能只发生在一个停顿里。'
+  };
+  modal.querySelector('.guide-reply').textContent = replies[topic];
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.disabled) return;
+  if (!beforeAction(event,button)) return;
+  if (button.dataset.view) {
+    if (button.dataset.photo) {
+      memoryTab = 'photos';
+      album.id = button.dataset.photo;
+    }
+    go(button.dataset.view);
+    return;
+  }
+  switch (button.dataset.action) {
+    case 'world': openWorld(button.dataset.id); break;
+    case 'guide': callGuide(); break;
+    case 'ask': askGuide(button.dataset.topic); break;
+    case 'close': modal.close(); break;
+    case 'advance': advance(); break;
+    case 'choose': advance(Number(button.dataset.choice)); break;
+    case 'replay': openWorld(activeId, true); break;
+    case 'download': downloadPhoto(); break;
+    default: handleMobile(button,event);
+  }
+});
+
+app.addEventListener('change', event => {
+  const key = event.target.dataset.album;
+  if (!key) return;
+  album[key] = key === 'id' ? event.target.value : Number(event.target.value);
+  paintPhoto();
+});
+
+render();
+
+bindTouch();
+</script>
+</body>
+</html>
