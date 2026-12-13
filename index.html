@@ -988,6 +988,84 @@ dialog[data-revealing]{max-width:min(88vw,410px,55vh);overflow:hidden;border-col
  .encounter-art>.portrait{height:100%}
 }
 
+.instant-motion{position:absolute;top:0;left:0;width:100%;height:87%;opacity:0;transition:opacity .28s;mask-image:linear-gradient(black 70%,transparent);-webkit-mask-image:linear-gradient(black 70%,transparent)}
+.instant-motion.on{opacity:1}
+.encounter-content .nameplate{gap:7px}
+.voice-repeat,.vo-line,.show-film{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#ffddc0;border:1px solid #efbd9666;border-radius:99px;background:#211422a3;font:500 14px var(--sans);padding:0 11px;height:40px}
+.voice-repeat{background:none;border:none;padding:0 5px}
+.show-film{margin-left:auto;white-space:nowrap;background:linear-gradient(125deg,#622f40db,#2f2037ed);box-shadow:inset 0 0 12px #d682581f}
+.profile .show-film{margin:7px 0 0}
+.profile .profile-title .show-film{margin:0 0 0 auto}
+.bars,.nameplate .bars{display:inline-flex;align-items:center;gap:3px;height:22px;color:inherit}
+.bars i{width:2px;border-radius:4px;height:6px;background:currentColor}
+.bars i:nth-child(2){height:14px;animation-delay:-.3s}
+.bars i:nth-child(3){height:20px;animation-delay:-.55s}
+.bars i:nth-child(4){height:11px;animation-delay:-.18s}
+.talking .bars i{animation-name:attenuate;animation-iteration-count:infinite;animation-direction:alternate;animation-duration:.45s}
+@keyframes attenuate{to{transform:scaleY(.25)}}
+body.at-movie{overflow:hidden}
+.movie{position:fixed;inset:0;z-index:100;isolation:isolate;background:#100b18;color:#fff3e6;max-width:490px;width:100%;height:100%;height:100dvh;margin:auto;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--sans);box-shadow:0 0 0 200vmax #0f0b16f5;-webkit-user-select:none;user-select:none}
+.movie button{font-size:14px;border:0;color:inherit;min-height:44px;padding:0 10px;background:transparent;white-space:nowrap;letter-spacing:.025em}
+.film-under,.film-under .portrait,.film-screen,.film-shade,.weather{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;z-index:-1}
+.film-under .portrait{filter:blur(10px) brightness(.6)}
+.film-screen{height:88%;mask-image:linear-gradient(#000 80%,transparent 100%);-webkit-mask-image:linear-gradient(#000 80%,transparent 100%)}
+.film-shade{background:linear-gradient(180deg,#11081895 0%,transparent 17%,transparent 45%,#10091a22 55%,#10091add 77%,#10091a 95%)}
+.weather{height:89%;opacity:.83}
+.movie-top,.play-line,.movie-speaker{display:flex;align-items:center;justify-content:space-between}
+.movie-top{padding:calc(10px + env(safe-area-inset-top)) 14px 0;gap:5px;text-shadow:0 1px 7px #13071d}
+.movie-top>span{font:500 16px var(--serif);letter-spacing:.12em}
+.movie-top button{color:#fff0e0;border-radius:99px;background:#130e1e70;backdrop-filter:blur(12px);border:1px solid #fff4d84d;min-height:38px;min-width:65px}
+.movie-foot{padding:0 20px calc(20px + env(safe-area-inset-bottom));position:relative;transition:opacity .25s}
+.film-identity{position:absolute;inset:auto 0 21%;text-align:center;text-shadow:0 2px 18px #12081c,0 1px 2px #100917;pointer-events:none;opacity:0;transition:opacity .45s}
+.movie.intro .film-identity{opacity:1;animation:title-in 1.25s both}
+.movie.intro .movie-foot{opacity:0;pointer-events:none}
+.film-identity span{font:500 16px var(--serif);letter-spacing:.28em;color:var(--tint)}
+.film-identity strong{font:600 49px/1.35 var(--serif);letter-spacing:.22em;padding-left:.22em;display:block;margin-top:6px}
+@keyframes title-in{from{letter-spacing:.55em;opacity:.2;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.movie-speaker{justify-content:flex-start;gap:10px;text-shadow:0 2px 12px #13051e}
+.movie-speaker strong{font:600 clamp(28px,8vw,39px)/1.22 var(--serif);letter-spacing:.1em}
+.movie-speaker span{color:var(--tint);font:14px var(--serif)}
+.movie-speaker button{margin-left:auto;color:var(--tint)}
+.film-sub{min-height:3.35em;font:500 clamp(17px,4.7vw,21px)/1.55 var(--serif);text-shadow:0 1px 7px #11061c;margin-top:2px}
+.film-note{position:absolute;bottom:100%;width:100%;left:0;text-align:center;font-size:14px;text-shadow:0 1px 4px #120821,0 0 10px #000}
+.film-note:not(:empty){background:linear-gradient(90deg,transparent,#150c1ba8 25%,#150c1ba8 75%,transparent);padding:6px 0 7px}
+.section-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0 12px}
+.section-tabs button{color:#dfcbd5;position:relative;isolation:isolate;padding:5px 0 0}
+.section-tabs button[aria-pressed=true]{color:var(--tint);font-weight:600}
+.section-tabs button:before,.section-tabs i{content:'';position:absolute;top:0;left:0;width:100%;height:3px;border-radius:3px;background:#f8e7e044}
+.section-tabs i{background:var(--tint);box-shadow:0 0 9px #ffd6b74a}
+.play-line{gap:8px}
+.play-line button{padding-inline:4px;color:#f9e4d8}
+.movie button.touch-heart{position:relative;isolation:isolate;flex:1;overflow:hidden;padding-inline:8px;max-width:245px;min-height:50px;font:600 16px var(--serif);border-radius:35px;color:#261622;background:linear-gradient(135deg,#fff0dc,var(--tint));border:1px solid #fff1df;box-shadow:0 0 24px #e9adb041;touch-action:none;-webkit-touch-callout:none}
+.touch-heart i{position:absolute;inset:0 auto 0 0;width:0;background:#e6798b99;z-index:-1}
+.movie.holding .movie-foot{transform:translateY(0)}
+.movie.holding .movie-speaker,.movie.holding .film-sub,.movie.holding .section-tabs,.movie.holding .play-ctl,.movie.holding .film-next{visibility:hidden}
+.movie.holding .film-shade{background:linear-gradient(transparent 78%,#1c0e22ee)}
+.movie.holding .film-screen{mask-image:linear-gradient(black 95%,transparent);-webkit-mask-image:linear-gradient(black 95%,transparent)}
+.movie.holding .touch-heart{animation:heart-glow .7s ease-in-out infinite}
+@keyframes heart-glow{50%{box-shadow:0 0 44px #ffad9ba6}}
+.movie.finishing:not(.waiting) .touch-heart{opacity:0;pointer-events:none}
+.movie.finishing .section-tabs{opacity:.75}
+@media(max-height:690px){
+ .movie-foot{padding:0 14px calc(8px + env(safe-area-inset-bottom))}
+ .film-sub{font-size:16px;min-height:3.18em}
+ .section-tabs{margin:3px 0 4px}
+ .film-shade{background:linear-gradient(#15081880,transparent 19%,transparent 41%,#110b19b8 61%,#10091a 90%)}
+ .movie-top{padding-top:calc(5px + env(safe-area-inset-top))}
+ .movie button.touch-heart{font-size:15px;min-height:45px}
+}
+@media(max-width:350px){.show-film{font-size:13px;padding:0 8px}.show-film svg{width:15px}.movie button{font-size:13px}.play-line{gap:4px}}
+@media(orientation:landscape) and (max-height:500px){.movie{overflow:auto}.movie-foot{margin-top:130px;background:#130a1ec4}.movie .film-screen{height:100%}}
+@media(prefers-reduced-motion:reduce){.movie.intro .movie-foot{opacity:1;pointer-events:auto}.film-identity{display:none}}
+.nameplate .show-film span{font:inherit;color:inherit}.nameplate button{letter-spacing:normal}
+.character-tap{-webkit-touch-callout:none}
+[data-theme="amber"] .instant-motion{filter:sepia(.34) saturate(1.17) brightness(1.04)}
+[data-theme="violet"] .instant-motion{filter:hue-rotate(24deg) saturate(1.05)}
+[data-theme="silver"] .instant-motion{filter:saturate(.48) contrast(1.1) brightness(1.08)}
+.movie .vo-line{border-radius:30px;border:1px solid #fff2df45;background:#2613276b;min-width:48px}
+@media(max-width:370px){.movie-speaker{gap:5px}.movie-speaker span{font-size:12px}.movie button.vo-line{padding-inline:5px}}
+
+
 :root { --item-sheet: url("./assets/item-sheet.png"); }</style>
 </head>
 <body>
@@ -999,6 +1077,98 @@ dialog[data-revealing]{max-width:min(88vw,410px,55vh);overflow:hidden;border-col
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
 <div id="announcement" class="visually-hidden" role="status"></div>
 <script>
+const cinemaAssets={"blade-0.mp3": "./assets/cinema/blade-0.mp3", "blade-1.mp3": "./assets/cinema/blade-1.mp3", "blade-10.mp3": "./assets/cinema/blade-10.mp3", "blade-11.mp3": "./assets/cinema/blade-11.mp3", "blade-12.mp3": "./assets/cinema/blade-12.mp3", "blade-13.mp3": "./assets/cinema/blade-13.mp3", "blade-14.mp3": "./assets/cinema/blade-14.mp3", "blade-15.mp3": "./assets/cinema/blade-15.mp3", "blade-16.mp3": "./assets/cinema/blade-16.mp3", "blade-17.mp3": "./assets/cinema/blade-17.mp3", "blade-18.mp3": "./assets/cinema/blade-18.mp3", "blade-19.mp3": "./assets/cinema/blade-19.mp3", "blade-2.mp3": "./assets/cinema/blade-2.mp3", "blade-3.mp3": "./assets/cinema/blade-3.mp3", "blade-4.mp3": "./assets/cinema/blade-4.mp3", "blade-5.mp3": "./assets/cinema/blade-5.mp3", "blade-6.mp3": "./assets/cinema/blade-6.mp3", "blade-7.mp3": "./assets/cinema/blade-7.mp3", "blade-8.mp3": "./assets/cinema/blade-8.mp3", "blade-9.mp3": "./assets/cinema/blade-9.mp3", "blade.webp": "./assets/cinema/blade.webp", "board-0.mp3": "./assets/cinema/board-0.mp3", "board-1.mp3": "./assets/cinema/board-1.mp3", "board-10.mp3": "./assets/cinema/board-10.mp3", "board-11.mp3": "./assets/cinema/board-11.mp3", "board-12.mp3": "./assets/cinema/board-12.mp3", "board-13.mp3": "./assets/cinema/board-13.mp3", "board-14.mp3": "./assets/cinema/board-14.mp3", "board-15.mp3": "./assets/cinema/board-15.mp3", "board-16.mp3": "./assets/cinema/board-16.mp3", "board-17.mp3": "./assets/cinema/board-17.mp3", "board-18.mp3": "./assets/cinema/board-18.mp3", "board-19.mp3": "./assets/cinema/board-19.mp3", "board-2.mp3": "./assets/cinema/board-2.mp3", "board-3.mp3": "./assets/cinema/board-3.mp3", "board-4.mp3": "./assets/cinema/board-4.mp3", "board-5.mp3": "./assets/cinema/board-5.mp3", "board-6.mp3": "./assets/cinema/board-6.mp3", "board-7.mp3": "./assets/cinema/board-7.mp3", "board-8.mp3": "./assets/cinema/board-8.mp3", "board-9.mp3": "./assets/cinema/board-9.mp3", "board.webp": "./assets/cinema/board.webp", "end-blade.webp": "./assets/cinema/end-blade.webp", "end-board.webp": "./assets/cinema/end-board.webp", "end-fleet.webp": "./assets/cinema/end-fleet.webp", "end-palace.webp": "./assets/cinema/end-palace.webp", "end-stage.webp": "./assets/cinema/end-stage.webp", "fleet-0.mp3": "./assets/cinema/fleet-0.mp3", "fleet-1.mp3": "./assets/cinema/fleet-1.mp3", "fleet-10.mp3": "./assets/cinema/fleet-10.mp3", "fleet-11.mp3": "./assets/cinema/fleet-11.mp3", "fleet-12.mp3": "./assets/cinema/fleet-12.mp3", "fleet-13.mp3": "./assets/cinema/fleet-13.mp3", "fleet-14.mp3": "./assets/cinema/fleet-14.mp3", "fleet-15.mp3": "./assets/cinema/fleet-15.mp3", "fleet-16.mp3": "./assets/cinema/fleet-16.mp3", "fleet-17.mp3": "./assets/cinema/fleet-17.mp3", "fleet-18.mp3": "./assets/cinema/fleet-18.mp3", "fleet-19.mp3": "./assets/cinema/fleet-19.mp3", "fleet-2.mp3": "./assets/cinema/fleet-2.mp3", "fleet-3.mp3": "./assets/cinema/fleet-3.mp3", "fleet-4.mp3": "./assets/cinema/fleet-4.mp3", "fleet-5.mp3": "./assets/cinema/fleet-5.mp3", "fleet-6.mp3": "./assets/cinema/fleet-6.mp3", "fleet-7.mp3": "./assets/cinema/fleet-7.mp3", "fleet-8.mp3": "./assets/cinema/fleet-8.mp3", "fleet-9.mp3": "./assets/cinema/fleet-9.mp3", "fleet.webp": "./assets/cinema/fleet.webp", "palace-0.mp3": "./assets/cinema/palace-0.mp3", "palace-1.mp3": "./assets/cinema/palace-1.mp3", "palace-10.mp3": "./assets/cinema/palace-10.mp3", "palace-11.mp3": "./assets/cinema/palace-11.mp3", "palace-12.mp3": "./assets/cinema/palace-12.mp3", "palace-13.mp3": "./assets/cinema/palace-13.mp3", "palace-14.mp3": "./assets/cinema/palace-14.mp3", "palace-15.mp3": "./assets/cinema/palace-15.mp3", "palace-16.mp3": "./assets/cinema/palace-16.mp3", "palace-17.mp3": "./assets/cinema/palace-17.mp3", "palace-18.mp3": "./assets/cinema/palace-18.mp3", "palace-19.mp3": "./assets/cinema/palace-19.mp3", "palace-2.mp3": "./assets/cinema/palace-2.mp3", "palace-3.mp3": "./assets/cinema/palace-3.mp3", "palace-4.mp3": "./assets/cinema/palace-4.mp3", "palace-5.mp3": "./assets/cinema/palace-5.mp3", "palace-6.mp3": "./assets/cinema/palace-6.mp3", "palace-7.mp3": "./assets/cinema/palace-7.mp3", "palace-8.mp3": "./assets/cinema/palace-8.mp3", "palace-9.mp3": "./assets/cinema/palace-9.mp3", "palace.webp": "./assets/cinema/palace.webp", "stage-0.mp3": "./assets/cinema/stage-0.mp3", "stage-1.mp3": "./assets/cinema/stage-1.mp3", "stage-10.mp3": "./assets/cinema/stage-10.mp3", "stage-11.mp3": "./assets/cinema/stage-11.mp3", "stage-12.mp3": "./assets/cinema/stage-12.mp3", "stage-13.mp3": "./assets/cinema/stage-13.mp3", "stage-14.mp3": "./assets/cinema/stage-14.mp3", "stage-15.mp3": "./assets/cinema/stage-15.mp3", "stage-16.mp3": "./assets/cinema/stage-16.mp3", "stage-17.mp3": "./assets/cinema/stage-17.mp3", "stage-18.mp3": "./assets/cinema/stage-18.mp3", "stage-19.mp3": "./assets/cinema/stage-19.mp3", "stage-2.mp3": "./assets/cinema/stage-2.mp3", "stage-3.mp3": "./assets/cinema/stage-3.mp3", "stage-4.mp3": "./assets/cinema/stage-4.mp3", "stage-5.mp3": "./assets/cinema/stage-5.mp3", "stage-6.mp3": "./assets/cinema/stage-6.mp3", "stage-7.mp3": "./assets/cinema/stage-7.mp3", "stage-8.mp3": "./assets/cinema/stage-8.mp3", "stage-9.mp3": "./assets/cinema/stage-9.mp3", "stage.webp": "./assets/cinema/stage.webp"};const cuts={
+ "stage": [
+  [
+   "落日加映",
+   "别看镜头。看我。"
+  ],
+  [
+   "心跳失焦",
+   "刚才那条，能再来一次吗？我忘了眨眼。"
+  ],
+  [
+   "只说给你",
+   "嘘，靠近一点。下一句，剧本里没有。"
+  ],
+  [
+   "收工以后",
+   "知遥，我喜欢你。这次，没在演。"
+  ]
+ ],
+ "palace": [
+  [
+   "长街候雨",
+   "殿下，臣在等你。"
+  ],
+  [
+   "偏向你的伞",
+   "往我这边来些。别淋着了。"
+  ],
+  [
+   "掌心之约",
+   "今夜，可否只唤我一声，停云？"
+  ],
+  [
+   "灯火深处",
+   "我在。往后的每一场雨，我都在。"
+  ]
+ ],
+ "board": [
+  [
+   "零点来客",
+   "林总，这么晚了，还想谈公事？"
+  ],
+  [
+   "松开领带",
+   "再这样看着我，我可要分心了。"
+  ],
+  [
+   "一枝私心",
+   "这枝玫瑰，是我自己挑的。喜欢吗？"
+  ],
+  [
+   "不设期限",
+   "今晚，我只想听你叫我的名字。"
+  ]
+ ],
+ "blade": [
+  [
+   "回眸见雪",
+   "山中初雪，我想与你同看。"
+  ],
+  [
+   "吻落梅间",
+   "花上有雪。我替你，暖一暖。"
+  ],
+  [
+   "替你簪花",
+   "莫动。让我替你簪上。"
+  ],
+  [
+   "一念春生",
+   "这三百年的雪，到今日，才有了春意。"
+  ]
+ ],
+ "fleet": [
+  [
+   "重返轨道",
+   "找到你了。我的指挥官。"
+  ],
+  [
+   "只向你敬礼",
+   "报告，任务完成。申请一个拥抱。"
+  ],
+  [
+   "零距心跳",
+   "听见了吗？从你进来，它就没慢过。"
+  ],
+  [
+   "返航许可",
+   "批准了？那我可要抱紧了。"
+  ]
+ ]
+};const voiceLengths={"blade-0": 2930, "blade-1": 3980, "blade-10": 4510, "blade-11": 4870, "blade-12": 5840, "blade-13": 5590, "blade-14": 5980, "blade-15": 4500, "blade-16": 5030, "blade-17": 2420, "blade-18": 5630, "blade-19": 2370, "blade-2": 2750, "blade-3": 4310, "blade-4": 4200, "blade-5": 5400, "blade-6": 2720, "blade-7": 3100, "blade-8": 3040, "blade-9": 2790, "board-0": 2810, "board-1": 2470, "board-10": 4460, "board-11": 4590, "board-12": 4340, "board-13": 4750, "board-14": 4850, "board-15": 5100, "board-16": 4340, "board-17": 5280, "board-18": 5160, "board-19": 2540, "board-2": 3630, "board-3": 2570, "board-4": 3410, "board-5": 3290, "board-6": 4660, "board-7": 3770, "board-8": 3620, "board-9": 3630, "fleet-0": 2780, "fleet-1": 3800, "fleet-10": 5580, "fleet-11": 5340, "fleet-12": 5260, "fleet-13": 3260, "fleet-14": 5000, "fleet-15": 4950, "fleet-16": 4510, "fleet-17": 2530, "fleet-18": 6180, "fleet-19": 3230, "fleet-2": 3840, "fleet-3": 2910, "fleet-4": 5370, "fleet-5": 3410, "fleet-6": 4760, "fleet-7": 3350, "fleet-8": 2630, "fleet-9": 3530, "palace-0": 2340, "palace-1": 3280, "palace-10": 5040, "palace-11": 5180, "palace-12": 6080, "palace-13": 5040, "palace-14": 5160, "palace-15": 4940, "palace-16": 5110, "palace-17": 6570, "palace-18": 6080, "palace-19": 2760, "palace-2": 3670, "palace-3": 4020, "palace-4": 4950, "palace-5": 6340, "palace-6": 3550, "palace-7": 4050, "palace-8": 4620, "palace-9": 3340, "stage-0": 2540, "stage-1": 4200, "stage-10": 3920, "stage-11": 4390, "stage-12": 4430, "stage-13": 3400, "stage-14": 4310, "stage-15": 5190, "stage-16": 2420, "stage-17": 5040, "stage-18": 4360, "stage-19": 3500, "stage-2": 4380, "stage-3": 4240, "stage-4": 4360, "stage-5": 4190, "stage-6": 3920, "stage-7": 3580, "stage-8": 3630, "stage-9": 2480};
 const art = {"blade": "./assets/blade.jpg", "board": "./assets/board.jpg", "double": "./assets/double.jpg", "fleet": "./assets/fleet.jpg", "hero": "./assets/hero.jpg", "heart-fleet": "./assets/heart-fleet.jpg", "heart-board": "./assets/heart-board.jpg", "heart-palace": "./assets/heart-palace.jpg", "heart-stage": "./assets/heart-stage.jpg", "heart-blade": "./assets/heart-blade.jpg", "encounter": "./assets/encounter.jpg"};
 const worlds = [
   {
@@ -1222,11 +1392,11 @@ const signals = {
 };
 
 function readSignals(stored = {}) {
-  const data={sound:stored?.sound===true, people:{},history:[]};
+  const data={voiced:stored?.voiced!==false,sound:stored?.sound===true, people:{},history:[]};
   for(const {id} of worlds){
     const record=stored?.people?.[id] || {};
     const number=v=>Number.isSafeInteger(v) && v>=0 ? v : 0;
-    data.people[id]={touched:number(record.touched),topics:number(record.topics),claimed:record.claimed===true,
+    data.people[id]={confessed:record.confessed===true,introduced:record.introduced===true,touched:number(record.touched),topics:number(record.topics),claimed:record.claimed===true,
       bonus:record.bonus===true, shown:record.shown===true, end:[0,1].includes(record.end)?record.end:null,
       keepsakes:number(record.keepsakes)};
   }
@@ -1311,6 +1481,11 @@ function beforeAction(event,button){
   const tip=document.querySelector('#feedback');
   if(tip)tip.hidden=true;
   const action=button.dataset.action;
+  if(directMovie(action,button,event))return false;
+  endVoice();
+  if(action==='show-film'){openMovie();return false}
+  if(action==='repeat-voice'){sayClip(mobile.man,homeLine(),true);return false}
+  if(action==='sound'){toggleVoices();return false}
   if(!['sound','touch','draw','send-gift','reply','claim','confirm-offer','craft'].includes(action)) playTone();
   if(button.dataset.view==='pool' && page!=='pool' && poolTypes[poolType].man) {
     poolIndex=worlds.indexOf(currentMan());poolType=mobile.man;
@@ -1332,7 +1507,8 @@ function touchMan(event){
   const line=p.lastTouch===part && p.lastIndex===index?repeatLines[id][index]:reply;
   p.lastTouch=line===reply?part:-1;p.lastIndex=index;
   if(p.touched++===0 && old<8) mobile.economy.extraBond[id]++;
-  moment={id,line,cue}; saveMobile();render(); burst(event);
+  moment={id,line,cue,wav:4+index+(line===reply?0:3)};saveMobile();render();burst(event);
+  sayClip(id,moment.wav);sceneReaction(director[id][4][index]);
   notifyPlayer(old!==bondPoints(id)?likeText(id,old,wasOpen,''):cue);
 }
 function chatMarkup(world) {
@@ -1348,7 +1524,7 @@ function replyTo(world,button){
   const old=bondPoints(id),wasOpen=dateAvailable(id);
   const row=signals[id].chat[n];
   const line=n?row[3+k]:meetings[id].replies[k];
-  moment={id,line,cue:'他回复了你'};
+  moment={id,line,cue:'他回复了你',wav:10+n*2+k};
   if(!mobile.bonds[id]?.chat) stampBond(id,'chat');
   else if(p.topics<3 && old<8) mobile.economy.extraBond[id]++;
   p.topics++;saveMobile();render();
@@ -1358,14 +1534,14 @@ function replyTo(world,button){
     <div class="actions"><button class="soft primary" data-action="chat">${p.topics%3===0?'重温话题':'继续聊'}</button>
     ${dateAvailable(id)?`<button class="soft" data-action="date" data-id="${id}">去约会</button>`:'<button class="soft" data-action="gift">送礼物</button>'}
     <button class="text-button" data-action="close">结束聊天</button></div>`,meetings[id].place+' · 来信');
-  playTone(old!==bondPoints(id)?'reward':'reply');
+  playTone(old!==bondPoints(id)?'reward':'reply');sayClip(id,moment.wav);
 }
 function giveGift(world,item,event){
   const {id}=world,wasOpen=dateAvailable(id), old=bondPoints(id);
   if(!finishGift(world,item)) return;
   const cue='收下了'+supplies[item].name;
-  moment={id,line:item==='box'?signals[id].box:meetings[id].gift,cue};
-  modal.close(); render();burst(event);
+  moment={id,line:item==='box'?signals[id].box:meetings[id].gift,cue,wav:item==='box'?18:17};
+  modal.close(); render();burst(event);sayClip(id,moment.wav);
   const status=likeText(id,old,wasOpen,'已送达');
   if(page==='pouch'){
     showModal('礼物已送达',`<div class="chat-lead">${newArt(id,'avatar')}<p>${moment.line}</p></div><div class="ribbon">${status}</div>
@@ -1588,8 +1764,6 @@ function handleSpecial(button,event){
   const {action,id,value}=button.dataset;
   switch(action){
     case 'reveal-done':finishReveal();break;
-    case 'sound':
-      mobile.signals.sound=!mobile.signals.sound;saveMobile();render();notifyPlayer(mobile.signals.sound?'互动音效已开启':'互动音效已关闭');break;
     case 'touch':touchMan(event);break;
     case 'solo':soloType(id);break;
     case 'draw-log':drawLog();break;
@@ -1869,7 +2043,7 @@ function profileMarkup() {
     <div class="profile-art encounter-art">${portraitScene(world)}</div>
     ${expansionHeader('男主档案', '<button class="round-tool" data-action="wardrobe" aria-label="更换背景滤镜">✧</button>')}
     <div class="profile-content">
-      <div class="profile-title"><h2 class="nameplate">${world.name}</h2><span>${world.role}</span></div>
+      <div class="profile-title"><h2 class="nameplate">${world.name}</h2><span>${world.role}</span>${introButton()}</div>
       <div class="bond-summary"><strong>♡ Lv.${level}</strong><progress aria-label="好感进度" value="${points}" max="8"></progress><span>${points} / 8</span></div>
       <div class="profile-actions">
         <button data-action="chat">${icon('message')}<span>短信</span></button>
@@ -2107,8 +2281,8 @@ function encounterMarkup() {
   const spoken = moment?.id === world.id ? moment.line : chosen ? signals[world.id].quote : meeting.welcome;
   return `<section class="encounter" data-theme="${mobile.economy.theme || 'none'}" style="--character:${world.color}">
     <div class="encounter-art">${portraitScene(world)}</div>
-    ${sparks()}<div class="topbar"><h1 tabindex="-1" class="wordmark"><span aria-hidden="true">✦</span> 无限心动</h1><button class="sound-control" data-action="sound" aria-label="互动音效" aria-pressed="${mobile.signals.sound}">${icon(mobile.signals.sound?'sound':'muted')}</button>${resourcesButton()}</div>
-    <button type="button" class="character-tap" data-action="touch" aria-label="轻触${world.name}互动"><span class="tap-label">${icon('heart')}${moment?.cue || (person().touched?'轻触互动':'轻触他，看看反应')}</span></button>
+    ${sparks()}<div class="topbar"><h1 tabindex="-1" class="wordmark"><span aria-hidden="true">✦</span> 无限心动</h1><button class="sound-control" data-action="sound" aria-label="语音与音效" aria-pressed="${voiceEnabled()}">${icon(voiceEnabled()?'sound':'muted')}</button>${resourcesButton()}</div>
+    <button type="button" class="character-tap" data-action="touch" aria-label="轻触${world.name}互动"><span class="tap-label">${icon('heart')}${moment?.cue || (lightMotion()?'轻触互动':'轻触互动 · 长按靠近')}</span></button>
     <button class="spotlight" data-action="solo" data-id="${world.id}">${icon('cards')}<span>${canFree(world.id)?'免费十连':'专属卡池'}</span></button>
     <div class="quick-actions" aria-label="快捷入口">
       ${shortcut('profile', '档案', 'profile')}${shortcut('pouch', '背包', 'bag')}
@@ -2116,7 +2290,7 @@ function encounterMarkup() {
     </div>
     <div class="encounter-content">
       <div class="identity-strip"><span>${world.world} · ${meeting.place}</span><span>好感 Lv.${bondLevel(world.id)} · ${bondPoints(world.id)}/8</span></div>
-      <h2 class="nameplate">${world.name}<span aria-hidden="true">✧</span></h2>
+      <h2 class="nameplate">${world.name}${voiceButton()}${introButton()}</h2>
       <p class="encounter-line" aria-live="polite">“${spoken}”</p>
       <div class="encounter-actions">
         <button class="soft primary" data-action="chat">聊几句</button>
@@ -2204,6 +2378,10 @@ function handleMobile(button,event) {
     case 'meet-from-date':
       mobile.man = id; moment = null; saveMobile(); go(action === 'switch-man' && page === 'profile' ? 'profile' : 'encounter');
       if (action === 'switch-man') app.querySelector(`.cast-button[data-id="${id}"]`)?.focus({ preventScroll: true });
+      if(action==='switch-man' && page==='encounter' && typeof Audio!=='undefined'){
+        if(!person(id).introduced&&!lightMotion())openMovie();
+        else {sceneReaction(0);sayClip(id,homeLine())}
+      }
       break;
     case 'chat': showModal(world.name, chatMarkup(world), meeting.place); break;
     case 'reply': replyTo(world,button); break;
@@ -2226,6 +2404,425 @@ function handleMobile(button,event) {
     case 'view-card': showCard(id, type); break;
     default: handleSpecial(button,event);
   }
+}
+
+// A continuous scene uses the same audio element across mobile user gestures.
+const director={
+ stage:['天台放映室','轻抚他的脸','手心的温度','#ffd2a3', [1,0,2]],
+ palace:['宫门长街','握住他的手','雨幕之下','#aff3e4',[0,1,2]],
+ board:['云端会客厅','轻拉他的领带','咫尺之间','#ffb2cd',[0,2,1]],
+ blade:['天衡山巅','替他拂开银发','雪落眉间','#ffe1bd',[1,0,2]],
+ fleet:['观星舰桥','感受他的心跳','同频心跳','#b5dbff',[1,0,2]]
+};
+const films=new Map();
+let room=null, narration=null, voiceTicket=0, reactionTicket=0;
+function lightMotion(){return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches}
+function voiceEnabled(){return mobile.signals.voiced!==false}
+function film(key){
+  if(!films.has(key)){
+    const src=cinemaAssets[key+'.webp'];
+    const asset=new Image();
+    films.set(key,new Promise(resolve=>{
+      asset.onload=()=>resolve(asset);asset.onerror=()=>{films.delete(key);resolve(null)};asset.src=src;
+    }));
+  }
+  return films.get(key);
+}
+function endVoice(){
+  voiceTicket++;
+  if(narration){narration.onended=null;narration.pause();}
+  document.querySelector('.talking')?.classList?.remove('talking');
+}
+function sayClip(id,clip,explicit=false){
+  endVoice();
+  if(typeof Audio==='undefined'||(!voiceEnabled()&&!explicit))return;
+  const ticket=voiceTicket;
+  narration ||= new Audio();
+  narration.muted=false;
+  const url=cinemaAssets[id+'-'+clip+'.mp3'];
+  if(narration.getAttribute('src')!==url||narration.error)narration.src=url;
+  else narration.currentTime=0;
+  narration.volume=.94;
+  const failed=()=>{
+    if(voiceTicket!==ticket)return;
+    if(room){
+      room.box.querySelector('.film-note').textContent='轻点声波重听';
+      room.box.querySelector('.vo-line')?.classList.remove('talking');
+    }else if(explicit)notifyPlayer('语音未能播放，请稍后再试',null);
+  };
+  narration.onended=()=>{if(ticket===voiceTicket)document.querySelector('.talking')?.classList.remove('talking');};
+  narration.play().then(()=>{
+    if(ticket!==voiceTicket)return;
+    const target=room?room.box.querySelector('.vo-line'):document.querySelector('.voice-repeat');
+    target?.classList.add('talking');
+    if(room)room.box.querySelector('.film-note').textContent='';
+  }).catch(failed);
+}
+function waveform(){
+  return '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+}
+function voiceButton(){
+  return `<button type="button" class="voice-repeat" data-action="repeat-voice" aria-label="重听他的声音">${waveform()}</button>`;
+}
+function introButton(){
+  return `<button class="show-film" data-action="show-film" aria-label="播放${currentMan().name}的开场动画"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor"/><path d="M9 7L17 12 9 17Z" fill="currentColor"/></svg><span>开场动画</span></button>`;
+}
+function toggleVoices(){
+  mobile.signals.voiced=!voiceEnabled();mobile.signals.sound=voiceEnabled();saveMobile();
+  const btn=document.querySelector('.sound-control');
+  if(btn){btn.innerHTML=icon(voiceEnabled()?'sound':'muted');btn.setAttribute('aria-pressed',voiceEnabled());}
+  if(room){
+    room.box.querySelector('.film-audio').textContent=voiceEnabled()?'声音开':'已静音';
+    if(voiceEnabled()&&!room.holding)playCut(room.index,false);else endVoice();
+  }else{
+    notifyPlayer(voiceEnabled()?'语音与音效已打开':'已静音',null);
+    if(voiceEnabled())sayClip(mobile.man,homeLine());
+  }
+}
+function homeLine(){
+  if(moment?.id===mobile.man && moment.wav!==undefined)return moment.wav;
+  return person().shown&&hasSpecial(mobile.man)?19:16;
+}
+// Source frames are painted separately, on a regular 4 by 3 contact sheet.
+function exposure(ctx,pic,frame,w,h,zoom=1){
+  const cw=pic.naturalWidth/4,ch=pic.naturalHeight/3;
+  const cut=4,wide=cw-2*cut,tall=ch-2*cut;
+  const scale=Math.max(w/wide,h/tall)*zoom;
+  const x=(frame%4)*cw+cut+(wide-w/scale)*.5;
+  const y=Math.floor(frame/4)*ch+cut+(tall-h/scale)*.31;
+  ctx.drawImage(pic,x,y,w/scale,h/scale,0,0,w,h);
+}
+function prepareScreen(canvas){
+  const d=Math.min(devicePixelRatio||1,2);
+  const box=canvas.getBoundingClientRect();
+  canvas.width=Math.round(box.width*d);canvas.height=Math.round(box.height*d);
+  return canvas.getContext('2d');
+}
+// Match the pace to each gesture. Cross-dissolve only at the cut between poses.
+function poseAt(screen,ctx,pic,pose,zoom,now){
+  const w=screen.width,h=screen.height;
+  if(!w||!h)return;
+  if(screen.pic!==pic||screen.pose!==pose){
+    screen.old=screen.pic===pic?screen.pose:null;
+    screen.pose=pose;screen.pic=pic;screen.change=now;
+  }
+  const blend=Math.min(1,(now-screen.change)/94);
+  if(screen.old!=null&&blend<1&&!lightMotion()){
+    exposure(ctx,pic,screen.old,w,h,zoom);
+    ctx.globalAlpha=blend;
+  }
+  exposure(ctx,pic,pose,w,h,zoom);
+  ctx.globalAlpha=1;
+}
+const idles={
+  stage:[3,4,5,6,7,7,7,8,10,10,10,10,8,3],
+  palace:[3,4,5,6,7,7,8,9,9,9,9,9,6,3],
+  board:[3,4,5,6,7,7,7,6,5,4,4,3],
+  blade:[3,4,5,6,7,7,7,8,9,9,9,9,4,3],
+  fleet:[3,4,5,5,6,7,7,7,7,7,3]
+};
+function sceneReaction(which,first=false){
+  const canvas=app.querySelector('.encounter .instant-motion');
+  if(!canvas?.getContext || lightMotion())return;
+  const id=mobile.man, stamp=++reactionTicket;
+  const equipped=person().shown&&hasSpecial(id);
+  if(first&&equipped)return;
+  film(id).then(pic=>{
+    if(!pic||!canvas.isConnected||stamp!==reactionTicket)return;
+    const ctx=prepareScreen(canvas), begin=performance.now();
+    let prior=0;
+    canvas.classList.add('on');
+    function reaction(now){
+      if(!canvas.isConnected||stamp!==reactionTicket)return;
+      if(now-prior>38&&!room&&!modal.open){
+        prior=now;
+        const ms=now-begin;
+        const t=ms/(first?2400:3100);
+        if(t>=1&&equipped){canvas.classList.remove('on');return}
+        let pose;
+        if(t<1){
+          pose=which*4+(t<.115?0:t<.21?1:t<.315?2:3);
+          if(which===1&&id==='fleet'&&t>.24)pose=7;
+        }else{
+          const loop=(ms-(first?2400:3100))%10700;
+          const strip=idles[id];
+          const slot=Math.floor((loop-4120)/205);
+          pose=strip[slot]??3;
+        }
+        poseAt(canvas,ctx,pic,pose,1+.027*(1-Math.cos(ms/1480)),now);
+      }
+      requestAnimationFrame(reaction);
+    }
+    reaction(begin);
+  });
+}
+function cinemaMount(){
+  if(page!=='encounter'||typeof Audio==='undefined')return;
+  const area=app.querySelector('.encounter-art');
+  area.insertAdjacentHTML('beforeend','<canvas aria-hidden="true" class="instant-motion"></canvas>');
+  film(mobile.man);sceneReaction(0,true);
+}
+function firstLook(){
+  if(typeof Audio==='undefined')return;
+  bindLongTouch();
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){if(room?.holding)releaseHold();if(room&&!room.paused&&!room.wait)pauseCut();else endVoice();}
+  });
+  document.addEventListener('keydown',e=>{if(room&&e.key==='Escape')closeMovie();});
+  window.addEventListener('pagehide',endVoice);
+}
+function openMovie(index=0){
+  if(typeof Audio==='undefined')return;
+  if(room)closeMovie();
+  endVoice();
+  const w=currentMan(),id=w.id,d=director[id];
+  if(!person().introduced){person().introduced=true;saveMobile()}
+  const box=document.createElement('section');
+  box.className='movie';box.dataset.id=id;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+  box.setAttribute('aria-label',w.name+'的开场动画');box.style.setProperty('--tint',d[3]);
+  box.innerHTML=`<div class="film-under">${newArt(id)}</div>
+    <canvas class="film-screen" aria-hidden="true"></canvas>
+    <div class="film-shade"></div><canvas class="weather" aria-hidden="true"></canvas>
+    <div class="movie-top"><button data-action="film-close" class="exit-film">关闭</button><span>${d[0]}</span>
+      <button data-action="film-audio" class="film-audio">${voiceEnabled()?'声音开':'已静音'}</button></div>
+    <div class="film-identity"><span>${w.world}　✧　${w.role}</span><strong>${w.name}</strong></div>
+    <div class="movie-foot"><div class="film-note" role="status"></div>
+      <div class="movie-speaker"><strong>${w.name}</strong><span>${w.role}</span>
+      <button class="vo-line" aria-label="重听本段" data-action="revoice">${waveform()}</button></div>
+      <div class="film-sub" aria-live="polite"></div>
+      <div class="section-tabs">${cuts[id].slice(0,3).map(([title],i)=>`<button data-action="pick-cut" data-cut="${i}"><i></i>${title}</button>`).join('')}</div>
+      <div class="play-line"><button class="play-ctl" data-action="play-pause">暂停</button>
+      <button class="touch-heart" data-action="hold-heart"><i></i><span>长按 · ${d[1]}</span></button>
+      <button data-action="next-cut" class="film-next">下一幕</button></div>
+    </div>`;
+  document.body.append(box);document.body.classList.add('at-movie');document.querySelector('#phone').inert=true;
+  const scene=room={id,box,token:0,screen:box.querySelector('.film-screen'),weather:box.querySelector('.weather'),
+    index,paused:false,wait:false,particles:Array.from({length:id==='palace'?92:38},(_,i)=>[Math.random(),Math.random(),.3+Math.random()*.7,i*2.4])};
+  const size=()=>{scene.ctx=prepareScreen(scene.screen);scene.fx=prepareScreen(scene.weather);scene.redraw=true};
+  size();scene.resize=new ResizeObserver(size);scene.resize.observe(scene.screen);
+  const hold=box.querySelector('.touch-heart');
+  hold.addEventListener('pointerdown',e=>{
+    if(e.isPrimary&&e.button===0){hold.setPointerCapture(e.pointerId);startHold();}
+  });
+  for(const evt of ['pointerup','pointercancel','lostpointercapture'])hold.addEventListener(evt,releaseHold);
+  hold.addEventListener('contextmenu',e=>e.preventDefault());
+  box.querySelector('.exit-film').focus({preventScroll:true});
+  playCut(index,true);
+  film('end-'+id);
+  scene.raf=requestAnimationFrame(project);
+}
+function closeMovie(){
+  if(!room)return;
+  const scene=room;room=null;
+  cancelAnimationFrame(scene.raf);scene.resize.disconnect();endVoice();scene.box.remove();
+  document.querySelector('#phone').inert=false;document.body.classList.remove('at-movie');
+  if(scene.bonus){render();notifyPlayer(scene.bonus,'reward')}
+  app.querySelector('.show-film')?.focus({preventScroll:true});
+}
+function playCut(index,intro=false){
+  const scene=room;if(!scene)return;
+  const {id,box}=scene;
+  const token=++scene.token;
+  endVoice();
+  scene.index=index;scene.paused=scene.wait=scene.holding=false;
+  scene.ready=false;scene.spoken=false;scene.time=0;scene.hold=0;scene.last=0;
+  scene.voiceAt=intro?1380:index===3?520:420;
+  scene.duration=scene.voiceAt+Math.max(2450,voiceLengths[id+'-'+index])+510;
+  box.querySelector('.film-note').textContent='';box.classList.remove('holding','finishing','waiting');
+  box.querySelector('.touch-heart i').style.width='0%';
+  box.querySelector('.touch-heart span').textContent='长按 · '+director[id][1];
+  box.querySelector('.play-ctl').textContent='暂停';
+  box.querySelector('.film-next').textContent=index<2?'下一幕':'回相遇';
+  box.querySelector('.film-sub').textContent=cuts[id][index][1];
+  box.querySelectorAll('[data-cut]').forEach((b,i)=>{
+    b.setAttribute('aria-pressed',i===index);
+    b.firstChild.style.width=i<index?'100%':'0%';
+  });
+  box.classList.toggle('intro',intro);
+  // Prepare the audio element during the initiating gesture, before a delayed cue.
+  if(voiceEnabled()){
+    narration ||= new Audio();
+    narration.src=cinemaAssets[id+'-'+index+'.mp3'];narration.preload='auto';narration.load();
+    if(intro){narration.muted=true;narration.play().then(()=>{
+      if(room===scene&&scene.token===token&&!scene.spoken){narration.pause();narration.currentTime=0}
+    }).catch(()=>{});}
+  }
+  film((index===3?'end-':'')+id).then(pic=>{
+    if(room!==scene||token!==scene.token)return;
+    scene.ready=true;scene.pic=pic;scene.redraw=true;
+    if(!pic)box.querySelector('.film-note').textContent='画面载入失败，可重新选择片段';
+  });
+}
+function pauseCut(){
+  const scene=room;if(!scene||scene.holding)return;
+  if(scene.wait){playCut(scene.index);return}
+  scene.paused=!scene.paused;
+  if(scene.paused)narration?.pause();
+  else if(voiceEnabled()&&scene.spoken&&narration&&!narration.ended)narration.play().catch(()=>{});
+  scene.box.querySelector('.play-ctl').textContent=scene.paused?'继续':'暂停';
+}
+function startHold(){
+  const s=room;
+  if(!s||s.holding||s.index===3)return;
+  endVoice();s.token++;s.hold=0;s.last=0;s.wait=false;s.paused=false;s.holding=true;s.ready=false;
+  s.box.classList.remove('intro','waiting');s.box.classList.add('holding');
+  s.box.querySelector('.touch-heart span').textContent='别松手…';
+  s.box.querySelector('.film-note').textContent='';
+  s.box.querySelector('.film-sub').textContent=director[s.id][2];
+  s.box.querySelector('.film-note').textContent='正在靠近…';
+  film('end-'+s.id).then(pic=>{
+    if(s===room&&s.holding){s.box.querySelector('.film-note').textContent='';s.pic=pic;s.ready=true;s.redraw=true;heartbeat()}
+  });
+}
+function releaseHold(){
+  if(!room?.holding)return;
+  const s=room;s.holding=false;playCut(s.index);
+  s.box.querySelector('.film-note').textContent='再按久一点，听他的回应';
+}
+function heartbeat(){
+  if(!voiceEnabled())return;
+  try{
+    chime ||= new (window.AudioContext||window.webkitAudioContext)();
+    chime.resume().catch(()=>{});
+    for(const off of [0,.175]){
+      const osc=chime.createOscillator(),g=chime.createGain(),t=chime.currentTime+off;
+      osc.frequency.setValueAtTime(107,t);osc.frequency.exponentialRampToValueAtTime(51,t+.15);
+      g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(off?.085:.145,t+.023);
+      g.gain.exponentialRampToValueAtTime(.0001,t+.18);osc.connect(g);g.connect(chime.destination);osc.start(t);osc.stop(t+.2);
+    }
+  }catch{}
+}
+function finishHold(){
+  const s=room;
+  if(!s||!s.holding)return;
+  s.holding=false;
+  if(!person().confessed){
+    person().confessed=true;
+    if(bondPoints(s.id)<8){mobile.economy.extraBond[s.id]++;s.bonus='初次回应 · 好感 +1'+(bondPoints(s.id)===2?' · 约会已开启':'')}
+    else s.bonus='初次回应 · 好感已满';
+    saveMobile();
+  }
+  playCut(3);
+}
+function waitForMe(s){
+  s.wait=true;
+  s.box.classList.add('waiting');
+  s.box.querySelector('.play-ctl').textContent='重播';
+  if(s.index===3){
+    s.box.querySelector('.film-note').textContent=s.bonus||'已听见他的心意';
+    s.box.querySelector('.touch-heart span').textContent='从头播放';
+  }else s.box.querySelector('.film-note').textContent='按住下方心动键，等他靠近';
+}
+function project(now){
+  const s=room;if(!s)return;
+  s.raf=requestAnimationFrame(project);
+  const dt=s.last?Math.min(90,now-s.last):0;s.last=now;
+  if(!s.ready||(s.paused&&!s.redraw))return;
+  if(s.paused){if(s.pic)exposure(s.ctx,s.pic,s.screen.pose??0,s.screen.width,s.screen.height);s.redraw=false;return}
+  if(!s.wait&&!s.holding)s.time+=dt;
+  if(s.holding){
+    const old=s.hold;s.hold+=dt;
+    if(old<710&&s.hold>=710)heartbeat();
+    if(s.hold>=1450){finishHold();return}
+    s.box.querySelector('.touch-heart i').style.width=s.hold/14.5+'%';
+  }else if(!s.wait){
+    if(s.time>=s.voiceAt&&!s.spoken){
+      s.spoken=true;
+      if(voiceEnabled())sayClip(s.id,s.index);
+      s.box.classList.remove('intro');
+    }
+    if(s.index<3)s.box.querySelector('[data-cut="'+s.index+'"] i').style.width=Math.min(100,100*s.time/s.duration)+'%';
+    if(s.time>=s.duration && (!narration||narration.paused||narration.ended||s.time>=s.duration+2800)){
+      if(s.index<2){playCut(s.index+1);return}
+      waitForMe(s);
+    }
+  }
+  let r=Math.min(1,Math.max(0,(s.time-s.voiceAt+310)/(s.duration-s.voiceAt+310)));
+  let idx;
+  if(s.holding)idx=Math.min(7,Math.floor(s.hold/175));
+  else if(s.index===3){
+    idx=r<.095?8:r<.155?9:r<.28?10:r<.87&&Math.sin(s.time*.018)>0?11:10;
+    s.box.classList.add('finishing');
+  }else{
+    const f=s.index===0?[.13,.22,.31]:s.index===1?[.14,.35,.59]:[.12,.36,.71];
+    let pose=f.filter(t=>r>t).length;
+
+    if(s.index===1&&s.id==='fleet'&&pose===2&&r>.45)pose=3;
+    idx=s.index*4+pose;
+  }
+  const gentle=lightMotion();
+  if(s.pic&&(!s.wait||s.redraw||s.holding)){
+    const scale=gentle||s.holding?1:1+.058*(.5-.5*Math.cos(r*Math.PI));
+    poseAt(s.screen,s.ctx,s.pic,idx,scale,now);s.redraw=false;
+  }
+  if(!gentle&&(!s.lastFx||now-s.lastFx>32)){s.lastFx=now;atmosphere(s,now/1000)}
+}
+function atmosphere(s,t){
+  const c=s.fx,{width:w,height:h}=s.weather;
+  c.clearRect(0,0,w,h);c.save();c.scale(w/390,h/800);
+  c.lineWidth=.7;
+  for(const [u,v,z,phase] of s.particles){
+    const rain=s.id==='palace', snow=s.id==='blade', petals=s.id==='board',cosmos=s.id==='fleet';
+    const speed=rain?540:snow?60:petals?79:cosmos?0:-28;
+    const y=((v*880+speed*z*t)%880+880)%880-40;
+    const x=u*390+Math.sin(t*.8+phase)*(rain?2:cosmos?3:20);
+    if(x>92&&x<298&&y>100&&y<378&&z<.88)continue;
+    c.globalAlpha=z*(.45+.23*Math.sin(t*2.3+phase));
+    c.beginPath();
+    if(rain){c.strokeStyle='#c4deff';c.moveTo(x,y);c.lineTo(x-1.6*z,y+19*z);c.stroke();continue}
+    c.fillStyle=petals?'#ef7190':snow?'#fff':cosmos?'#cfdeff':'#ffd78b';
+    const a=petals?5*z:1.85*z;
+    c.ellipse(x,y,a,petals?a*(.13+.5*Math.abs(Math.sin(t+phase))):a,phase+t,0,Math.PI*2);c.fill();
+    if(cosmos&&z>.84){c.fillRect(x-.4,y-5,.8,10);c.fillRect(x-4,y-.4,8,.8)}
+  }
+  c.restore();
+}
+function directMovie(action,button,event){
+  if(!room)return false;
+  const s=room;
+  if(action==='film-close')closeMovie();
+  else if(action==='film-audio')toggleVoices();
+  else if(action==='pick-cut')playCut(+button.dataset.cut);
+  else if(action==='next-cut'){if(s.index>=2)closeMovie();else playCut(s.index+1)}
+  else if(action==='play-pause')pauseCut();
+  else if(action==='revoice'){playCut(s.index);s.spoken=true;s.time=s.voiceAt;sayClip(s.id,s.index,true)}
+  else if(action==='hold-heart'){
+    if(s.index===3&&s.wait)playCut(0,true);
+    else if(!event.detail&&s.index<3)startHold();
+  }
+  return true;
+}
+
+function bindLongTouch(){
+  let down;
+  document.addEventListener('pointerdown',e=>{
+    if(room||!e.isPrimary||e.button!==0||!e.target.closest('.character-tap')||lightMotion())return;
+    const target=e.target.closest('.character-tap');
+    film('end-'+mobile.man);
+    const press=down={pointer:e.pointerId,x:e.clientX,y:e.clientY};
+    press.timer=setTimeout(()=>{
+      if(press!==down||!target.isConnected||modal.open||room)return;
+      gesture=null;
+      openMovie();press.scene=room;
+      startHold();
+    },430);
+  },true);
+  document.addEventListener('pointermove',e=>{
+    if(!down||down.scene||down.pointer!==e.pointerId)return;
+    if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>14){clearTimeout(down.timer);down=null}
+  },true);
+  function release(e){
+    if(!down||down.pointer!==e.pointerId)return;
+    clearTimeout(down.timer);
+    if(down.scene&&room===down.scene){
+      skipTap=Date.now()+250;
+      releaseHold();
+    }
+    down=null;
+  }
+  document.addEventListener('pointerup',release,true);
+  document.addEventListener('pointercancel',release,true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest('.character-tap'))e.preventDefault()});
 }
 
 const app = document.querySelector('#app');
@@ -2319,6 +2916,7 @@ function render() {
   const views = { encounter: encounterMarkup, hub: hubMarkup, scene: sceneMarkup,
     archive: archiveMarkup, album: memoryMarkup, pool: poolMarkup, store: storeMarkup, pouch: pouchMarkup, profile: profileMarkup };
   app.innerHTML = views[page]();
+  cinemaMount();
   if (page === 'album' && app.querySelector('canvas')) paintPhoto();
 }
 
@@ -2662,7 +3260,7 @@ app.addEventListener('change', event => {
 
 render();
 
-bindTouch();
+bindTouch();firstLook();
 </script>
 </body>
 </html>
